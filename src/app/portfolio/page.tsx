@@ -1,15 +1,16 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ExternalLink,
   Github,
   Code,
   Server,
   Database,
-  Smartphone
+  Download
 } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 
@@ -77,52 +78,15 @@ export default function Portfolio() {
         "Community features",
         "AWS deployment"
       ]
-    },
-    {
-      id: 4,
-      title: "Task Management App",
-      description:
-        "A modern task management application with team collaboration features, real-time updates, and project tracking. Built with React and Firebase for seamless user experience.",
-      image: "/work-1.png",
-      technologies: ["React", "Firebase", "Tailwind CSS", "TypeScript", "PWA"],
-      category: "Frontend",
-      icon: Code,
-      links: {
-        github: "#",
-        live: "#"
-      },
-      features: [
-        "Team collaboration",
-        "Real-time synchronization",
-        "Project tracking",
-        "Responsive design",
-        "Offline support"
-      ]
-    },
-    {
-      id: 5,
-      title: "E-Commerce API",
-      description:
-        "A scalable e-commerce backend API with payment integration, inventory management, and order processing. Features comprehensive admin dashboard and analytics.",
-      image: "/work-2.png",
-      technologies: ["Python", "Django", "PostgreSQL", "Redis", "Stripe"],
-      category: "Backend",
-      icon: Server,
-      links: {
-        github: "#",
-        live: null
-      },
-      features: [
-        "Payment processing",
-        "Inventory management",
-        "Order tracking",
-        "Admin dashboard",
-        "Analytics and reporting"
-      ]
     }
   ];
 
-  const categories = ["All", "Frontend", "Backend", "Full-Stack"];
+  const categories = [
+    { name: "All", icon: Code },
+    { name: "Frontend", icon: Code },
+    { name: "Backend", icon: Server },
+    { name: "Full-Stack", icon: Database }
+  ];
   const [selectedCategory, setSelectedCategory] = React.useState("All");
 
   const filteredProjects =
@@ -130,207 +94,246 @@ export default function Portfolio() {
       ? projects
       : projects.filter((project) => project.category === selectedCategory);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const projectVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding-lg page-padding">
-        <div className="container-custom text-center">
+      <section className="section-padding-lg page-padding section-alt">
+        <div className="container-custom flex justify-center">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.5 }}
+            className="text-center max-w-2xl"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              My <span className="gradient-text">Portfolio</span>
+            <p
+              className="text-muted text-sm uppercase tracking-widest"
+              style={{ marginBottom: "1.5rem" }}
+            >
+              My Work
+            </p>
+
+            <h1 style={{ marginBottom: "2rem" }}>
+              My <span className="text-accent">Portfolio</span>
             </h1>
-            <div className="w-full flex justify-center">
-              <p className="text-lg md:text-xl text-muted max-w-3xl leading-relaxed !text-center">
-                Here&apos;s a collection of projects I&apos;ve worked on,
-                showcasing my skills in full-stack development, API design,
-                mobile applications, and more. Each project represents a unique
-                challenge and learning experience.
-              </p>
-            </div>
+
+            <p className="text-muted text-lg leading-relaxed">
+              Here&apos;s a collection of projects I&apos;ve worked on,
+              showcasing my skills in full-stack development, API design, mobile
+              applications, and more.
+            </p>
           </motion.div>
         </div>
       </section>
 
       {/* Filter Section */}
-      <section className="section-padding-sm">
-        <div className="container-custom">
-          <AnimatedSection delay={0.2}>
-            <div className="flex flex-wrap justify-center gap-4 mb-16">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={
-                    selectedCategory === category
-                      ? "btn-primary px-8 py-3"
-                      : "btn-outline px-8 py-3"
-                  }
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </AnimatedSection>
+      <section style={{ paddingTop: "2rem", paddingBottom: "1rem" }}>
+        <div className="container-custom flex justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="inline-flex gap-3 bg-card-bg rounded-xl border border-border"
+            style={{ padding: "0.5rem" }}
+          >
+            {categories.map((category) => (
+              <button
+                key={category.name}
+                onClick={() => setSelectedCategory(category.name)}
+                className={`flex items-center gap-3 rounded-md text-base font-medium transition-all ${
+                  selectedCategory === category.name
+                    ? "bg-primary text-white"
+                    : "text-muted hover:text-foreground"
+                }`}
+                style={{
+                  paddingLeft: "0.7rem",
+                  paddingRight: "0.7rem",
+                  paddingTop: "0.3rem",
+                  paddingBottom: "0.3rem"
+                }}
+              >
+                <category.icon className="w-5 h-5" />
+                {category.name}
+              </button>
+            ))}
+          </motion.div>
         </div>
       </section>
 
       {/* Projects Grid */}
-      <section className="section-padding-lg bg-card-bg/30">
-        <div className="container-custom">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12"
-          >
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                variants={projectVariants}
-                transition={{ duration: 1.5 }}
-                className="group"
-              >
-                <div className="card h-full overflow-hidden hover:border-primary/50">
-                  {/* Project Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+      <section style={{ paddingTop: "0.6rem", paddingBottom: "5rem" }}>
+        <div className="container-custom flex justify-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedCategory}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-5xl grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              {filteredProjects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  className="group"
+                >
+                  <div className="card h-full overflow-hidden">
+                    {/* Project Image */}
+                    <div className="relative h-44 overflow-hidden">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
 
-                    {/* Category Badge */}
-                    <div className="absolute top-4 left-4">
-                      <div className="flex items-center gap-2 px-3 py-1 bg-background/80 backdrop-blur-sm rounded-full">
-                        <project.icon className="w-4 h-4 text-primary" />
-                        <span className="text-sm font-medium">
+                      {/* Category Badge */}
+                      <div className="absolute top-3 left-3">
+                        <div
+                          className="flex items-center gap-2 bg-background/90 rounded text-xs font-medium"
+                          style={{
+                            paddingLeft: "0.75rem",
+                            paddingRight: "0.75rem",
+                            paddingTop: "0.5rem",
+                            paddingBottom: "0.5rem"
+                          }}
+                        >
+                          <project.icon className="w-4 h-4 text-accent" />
+                          {project.category}
+                        </div>
+                      </div>
+
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                        <div className="flex gap-3">
+                          {project.links.github &&
+                            project.links.github !== "#" && (
+                              <a
+                                href={project.links.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="p-2.5 bg-white/20 rounded-lg hover:bg-white/30 transition-colors"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <Github className="w-5 h-5 text-white" />
+                              </a>
+                            )}
+                          {project.links.live && project.links.live !== "#" && (
+                            <a
+                              href={project.links.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2.5 bg-white/20 rounded-lg hover:bg-white/30 transition-colors"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <ExternalLink className="w-5 h-5 text-white" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Project Content */}
+                    <div
+                      style={{
+                        paddingLeft: "2.5rem",
+                        paddingRight: "2.5rem",
+                        paddingTop: "1.5rem",
+                        paddingBottom: "1.5rem"
+                      }}
+                    >
+                      <h3
+                        className="text-base font-medium"
+                        style={{ marginBottom: "1rem" }}
+                      >
+                        {project.title}
+                      </h3>
+
+                      <p
+                        className="text-muted text-sm leading-relaxed line-clamp-2"
+                        style={{ marginBottom: "1.5rem" }}
+                      >
+                        {project.description}
+                      </p>
+
+                      {/* Technologies */}
+                      <div
+                        className="flex flex-wrap gap-2"
+                        style={{ marginBottom: "1.5rem" }}
+                      >
+                        {project.technologies.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 bg-background border border-border rounded text-xs text-muted"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 3 && (
+                          <span className="px-2.5 py-1 text-xs text-muted">
+                            +{project.technologies.length - 3}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Features */}
+                      <div style={{ marginBottom: "1.5rem" }}>
+                        <p
+                          className="text-xs text-muted uppercase tracking-wider"
+                          style={{ marginBottom: "0.75rem" }}
+                        >
+                          Key Features
+                        </p>
+                        <ul className="space-y-2">
+                          {project.features.slice(0, 3).map((feature, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2 text-xs text-muted leading-relaxed"
+                            >
+                              <div className="w-1 h-1 bg-border rounded-full mt-1.5" />
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Links */}
+                      <div className="flex items-center justify-between pt-5 border-t border-border">
+                        <div className="flex gap-3">
+                          {project.links.github &&
+                            project.links.github !== "#" && (
+                              <a
+                                href={project.links.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-muted hover:text-accent transition-colors"
+                              >
+                                <Github className="w-4 h-4" />
+                              </a>
+                            )}
+                          {project.links.live && project.links.live !== "#" && (
+                            <a
+                              href={project.links.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-muted hover:text-accent transition-colors"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                            </a>
+                          )}
+                        </div>
+                        <span className="text-xs text-muted">
                           {project.category}
                         </span>
                       </div>
                     </div>
-
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="flex space-x-4">
-                        {project.links.github && (
-                          <a
-                            href={project.links.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors duration-300"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <Github className="w-6 h-6 text-white" />
-                          </a>
-                        )}
-                        {project.links.live && (
-                          <a
-                            href={project.links.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors duration-300"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <ExternalLink className="w-6 h-6 text-white" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
                   </div>
-
-                  {/* Project Content */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors duration-300">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-muted text-sm leading-relaxed mb-4">
-                      {project.description}
-                    </p>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 bg-primary/10 text-primary text-xs font-medium rounded"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Features */}
-                    <div className="mb-4">
-                      <h4 className="text-sm font-semibold mb-2 text-foreground">
-                        Key Features:
-                      </h4>
-                      <ul className="text-xs text-muted space-y-1">
-                        {project.features.slice(0, 3).map((feature, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
-                            <div className="w-1 h-1 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Links */}
-                    <div className="flex items-center justify-between pt-4 border-t border-border">
-                      <div className="flex space-x-3">
-                        {project.links.github && (
-                          <a
-                            href={project.links.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-muted hover:text-primary transition-colors duration-300"
-                            title="View Source Code"
-                          >
-                            <Github className="w-5 h-5" />
-                          </a>
-                        )}
-                        {project.links.live && (
-                          <a
-                            href={project.links.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-muted hover:text-primary transition-colors duration-300"
-                            title="View Live Demo"
-                          >
-                            <ExternalLink className="w-5 h-5" />
-                          </a>
-                        )}
-                      </div>
-                      <span className="text-xs text-muted">
-                        {project.category}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
           {filteredProjects.length === 0 && (
             <motion.div
@@ -338,39 +341,39 @@ export default function Portfolio() {
               animate={{ opacity: 1 }}
               className="text-center py-16"
             >
-              <p className="text-xl text-muted">
-                No projects found in this category.
-              </p>
+              <p className="text-muted">No projects found in this category.</p>
             </motion.div>
           )}
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="section-padding-lg">
-        <div className="container-custom text-center">
-          <AnimatedSection className="text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Interested in{" "}
-              <span className="gradient-text">Collaborating?</span>
+      <section className="section-padding-xl section-alt">
+        <div className="container-custom flex justify-center">
+          <AnimatedSection className="text-center max-w-2xl">
+            <h2 style={{ marginBottom: "2rem" }}>
+              Interested in <span className="text-accent">Collaborating?</span>
             </h2>
-            <div className="w-full flex justify-center">
-              <p className="text-lg text-muted mb-8 max-w-2xl mx-auto text-center">
-                I&apos;m always excited to work on new projects and bring
-                innovative ideas to life. Let&apos;s create something amazing
-                together!
-              </p>
-            </div>
-            <div className="h-12 md:h-16"></div>
+
+            <p
+              className="text-muted text-lg leading-relaxed"
+              style={{ marginBottom: "2.5rem" }}
+            >
+              I&apos;m always excited to work on new projects and bring
+              innovative ideas to life. Let&apos;s create something amazing
+              together!
+            </p>
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/contact" className="btn-primary px-8 py-4 text-lg">
+              <Link href="/contact" className="btn-primary">
                 Get In Touch
-              </a>
+              </Link>
               <a
                 href="/AndrewZhang2025Resume.pdf"
                 download
-                className="btn-outline px-8 py-4 text-lg"
+                className="btn-outline flex items-center justify-center gap-2"
               >
+                <Download className="w-4 h-4" />
                 Download Resume
               </a>
             </div>

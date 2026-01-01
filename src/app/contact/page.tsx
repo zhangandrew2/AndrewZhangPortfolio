@@ -43,15 +43,12 @@ export default function Contact() {
     setFormStatus("loading");
 
     try {
-      // Simulate form submission - replace with actual form handling
       await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      // Here you would typically send the form data to your backend or form service
       console.log("Form submitted:", formData);
 
       setFormStatus("success");
       setStatusMessage(
-        "Thank you for your message! I&apos;ll get back to you soon."
+        "Thank you for your message! I'll get back to you soon."
       );
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch {
@@ -59,7 +56,6 @@ export default function Contact() {
       setStatusMessage("Something went wrong. Please try again.");
     }
 
-    // Reset status after 5 seconds
     setTimeout(() => {
       setFormStatus("idle");
       setStatusMessage("");
@@ -71,22 +67,19 @@ export default function Contact() {
       icon: Mail,
       label: "Email",
       value: "zhangandrew2@gmail.com",
-      href: "mailto:zhangandrew2@gmail.com",
-      color: "text-red-400"
+      href: "mailto:zhangandrew2@gmail.com"
     },
     {
       icon: Phone,
       label: "Phone",
       value: "(949) 529-8128",
-      href: "tel:+19495298128",
-      color: "text-green-400"
+      href: "tel:+19495298128"
     },
     {
       icon: MapPin,
       label: "Location",
       value: "Los Angeles, CA",
-      href: null,
-      color: "text-blue-400"
+      href: null
     }
   ];
 
@@ -94,175 +87,229 @@ export default function Contact() {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://linkedin.com/in/zhangandrew2",
-      color: "hover:text-blue-500"
+      href: "https://linkedin.com/in/zhangandrew2"
     },
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com/zhangandrew2",
-      color: "hover:text-gray-400"
+      href: "https://github.com/zhangandrew2"
     },
     {
       icon: Facebook,
       label: "Facebook",
-      href: "https://facebook.com/zhangandrew03",
-      color: "hover:text-blue-600"
+      href: "https://facebook.com/zhangandrew03"
+    }
+  ];
+
+  const faqs = [
+    {
+      question: "What types of projects do you work on?",
+      answer:
+        "I work on a wide range of projects including web applications, mobile apps, APIs, and full-stack solutions. I'm particularly interested in projects involving React, Node.js, Python, and modern web technologies."
+    },
+    {
+      question: "How can we collaborate?",
+      answer:
+        "I'm open to various forms of collaboration including internships, part-time work, open source contributions, and project partnerships. Feel free to reach out through the contact form or email to discuss opportunities!"
+    },
+    {
+      question: "What's your preferred tech stack?",
+      answer:
+        "I enjoy working with React/Next.js for frontend, Node.js/Express or Python/Django for backend, and various databases like MongoDB and PostgreSQL. However, I'm always eager to learn and adapt to new technologies based on project requirements."
+    },
+    {
+      question: "Are you available for freelance work?",
+      answer:
+        "Unfortunately, I am currently not available for freelance work. My full time is currently dedicated to Hemut!"
     }
   ];
 
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding-xl page-padding">
-        <div className="container-custom text-center">
+      <section className="section-padding-lg page-padding section-alt">
+        <div className="container-custom flex justify-center">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="text-center"
+            transition={{ duration: 0.5 }}
+            className="text-center max-w-2xl"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Get In <span className="gradient-text">Touch</span>
+            <p
+              className="text-muted text-sm uppercase tracking-widest"
+              style={{ marginBottom: "1.5rem" }}
+            >
+              Get In Touch
+            </p>
+
+            <h1 style={{ marginBottom: "2rem" }}>
+              Let&apos;s <span className="text-accent">Connect</span>
             </h1>
-            <div className="w-full flex justify-center">
-              <p className="text-lg md:text-xl text-muted max-w-3xl leading-relaxed !text-center">
-                I&apos;m always excited to connect with fellow developers,
-                potential collaborators, and anyone interested in discussing
-                technology, opportunities, or innovative projects. Let&apos;s
-                start a conversation!
-              </p>
-            </div>
+
+            <p className="text-muted text-lg leading-relaxed">
+              I&apos;m always excited to connect with fellow developers,
+              potential collaborators, and anyone interested in discussing
+              technology, opportunities, or innovative projects.
+            </p>
           </motion.div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="section-padding-xl bg-card-bg/30">
-        <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <section className="section-padding-xl">
+        <div className="container-custom flex justify-center">
+          <div className="w-full max-w-4xl grid lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Contact Information */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1 }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-2"
             >
-              <div>
-                <h2 className="text-3xl font-bold mb-8">
-                  Let&apos;s <span className="gradient-text">Connect</span>
-                </h2>
+              <h2 className="text-xl font-medium mb-10">Contact Info</h2>
 
-                <div className="space-y-6 mb-8">
-                  {contactInfo.map((info, index) => (
-                    <motion.div
-                      key={info.label}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.5, delay: index * 0.2 }}
-                      className="flex items-center gap-4 p-4 rounded-lg glass hover:border-primary/50 transition-colors duration-300"
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1.5rem",
+                  marginBottom: "3rem"
+                }}
+              >
+                {contactInfo.map((info, index) => (
+                  <motion.div
+                    key={info.label}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "1rem"
+                    }}
+                  >
+                    <div
+                      style={{
+                        padding: "0.75rem",
+                        backgroundColor: "rgba(59, 130, 246, 0.1)",
+                        borderRadius: "0.5rem"
+                      }}
                     >
-                      <div className={`p-3 rounded-lg bg-primary/20`}>
-                        <info.icon className={`w-6 h-6 ${info.color}`} />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-foreground">
-                          {info.label}
-                        </h3>
-                        {info.href ? (
-                          <a
-                            href={info.href}
-                            className="text-muted hover:text-primary transition-colors duration-300"
-                          >
-                            {info.value}
-                          </a>
-                        ) : (
-                          <p className="text-muted">{info.value}</p>
-                        )}
-                      </div>
-                    </motion.div>
+                      <info.icon className="w-5 h-5 text-accent" />
+                    </div>
+                    <div>
+                      <p
+                        className="text-xs text-muted uppercase tracking-wider"
+                        style={{ marginBottom: "0.25rem" }}
+                      >
+                        {info.label}
+                      </p>
+                      {info.href ? (
+                        <a
+                          href={info.href}
+                          className="text-foreground hover:text-accent transition-colors text-sm"
+                        >
+                          {info.value}
+                        </a>
+                      ) : (
+                        <p className="text-foreground text-sm">{info.value}</p>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Social Links */}
+              <div style={{ marginBottom: "3rem" }}>
+                <h3
+                  className="text-sm font-medium"
+                  style={{ marginBottom: "1rem" }}
+                >
+                  Follow Me
+                </h3>
+                <div className="flex gap-3">
+                  {socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted hover:text-accent transition-colors"
+                      title={social.label}
+                      style={{ padding: "0.5rem" }}
+                    >
+                      <social.icon className="w-5 h-5" />
+                    </a>
                   ))}
                 </div>
-                <div className="h-12 md:h-10"></div>
-
-                {/* Social Links */}
-                <div>
-                  <h3 className="text-xl font-semibold mb-4">Follow Me</h3>
-                  <div className="flex gap-x-4">
-                    {socialLinks.map((social) => (
-                      <motion.a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`p-3 rounded-full bg-border/50 text-muted transition-all duration-300 hover:scale-110 hover:bg-primary/20 ${social.color}`}
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                        title={social.label}
-                      >
-                        <social.icon className="w-6 h-6" />
-                      </motion.a>
-                    ))}
-                  </div>
-                </div>
-                <div className="h-12 md:h-6"></div>
-
-                {/* Resume Download */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  viewport={{ once: true }}
-                  className="mt-8"
-                >
-                  <a
-                    href="/AndrewZhang2025Resume.pdf"
-                    download
-                    className="btn-outline flex items-center gap-2 w-fit"
-                  >
-                    <Download className="w-5 h-5" />
-                    Download Resume
-                  </a>
-                </motion.div>
               </div>
+
+              {/* Resume Download */}
+              <a
+                href="/AndrewZhang2025Resume.pdf"
+                download
+                className="btn-outline inline-flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                Download Resume
+              </a>
             </motion.div>
 
             {/* Contact Form */}
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-3"
             >
-              <div className="card p-8 lg:mt-24">
-                <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
+              <div>
+                <h2
+                  className="text-xl font-medium"
+                  style={{ marginBottom: "1.5rem" }}
+                >
+                  Send a Message
+                </h2>
 
                 {/* Status Message */}
                 {statusMessage && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`flex items-center gap-2 p-4 rounded-lg mb-6 ${
+                    className={`flex items-center gap-3 p-4 rounded-lg text-sm ${
                       formStatus === "success"
-                        ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                        : "bg-red-500/20 text-red-400 border border-red-500/30"
+                        ? "bg-green-500/10 text-green-400 border border-green-500/20"
+                        : "bg-red-500/10 text-red-400 border border-red-500/20"
                     }`}
+                    style={{ marginBottom: "1rem" }}
                   >
                     {formStatus === "success" ? (
-                      <CheckCircle className="w-5 h-5" />
+                      <CheckCircle className="w-4 h-4 flex-shrink-0" />
                     ) : (
-                      <AlertCircle className="w-5 h-5" />
+                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     )}
                     <span>{statusMessage}</span>
                   </motion.div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6 mb-6">
+                <form
+                  onSubmit={handleSubmit}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "1rem"
+                  }}
+                >
+                  <div
+                    className="grid md:grid-cols-2"
+                    style={{ gap: "1.5rem" }}
+                  >
                     <div>
                       <label
                         htmlFor="name"
-                        className="block text-sm font-medium mb-2"
+                        className="block text-sm"
+                        style={{ marginBottom: "0.75rem" }}
                       >
-                        Name *
+                        Name <span className="text-accent">*</span>
                       </label>
                       <input
                         type="text"
@@ -271,16 +318,25 @@ export default function Contact() {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-primary transition-colors duration-300"
+                        className="w-full text-sm transition-all"
                         placeholder="Your Name"
+                        style={{
+                          padding: "0.875rem 1rem",
+                          backgroundColor: "rgba(0, 0, 0, 0.3)",
+                          border: "none",
+                          borderRadius: "0.5rem",
+                          boxShadow:
+                            "0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.05)"
+                        }}
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-sm font-medium mb-2"
+                        className="block text-sm"
+                        style={{ marginBottom: "0.75rem" }}
                       >
-                        Email *
+                        Email <span className="text-accent">*</span>
                       </label>
                       <input
                         type="email"
@@ -289,16 +345,25 @@ export default function Contact() {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-primary transition-colors duration-300"
+                        className="w-full text-sm transition-all"
                         placeholder="your.email@example.com"
+                        style={{
+                          padding: "0.875rem 1rem",
+                          backgroundColor: "rgba(0, 0, 0, 0.3)",
+                          border: "none",
+                          borderRadius: "0.5rem",
+                          boxShadow:
+                            "0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.05)"
+                        }}
                       />
                     </div>
                   </div>
 
-                  <div className="mb-6">
+                  <div>
                     <label
                       htmlFor="subject"
-                      className="block text-sm font-medium mb-2"
+                      className="block text-sm"
+                      style={{ marginBottom: "0.75rem" }}
                     >
                       Subject
                     </label>
@@ -308,17 +373,26 @@ export default function Contact() {
                       name="subject"
                       value={formData.subject}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-primary transition-colors duration-300"
+                      className="w-full text-sm transition-all"
                       placeholder="What's this about?"
+                      style={{
+                        padding: "0.875rem 1rem",
+                        backgroundColor: "rgba(0, 0, 0, 0.3)",
+                        border: "none",
+                        borderRadius: "0.5rem",
+                        boxShadow:
+                          "0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.05)"
+                      }}
                     />
                   </div>
 
-                  <div className="mb-8">
+                  <div>
                     <label
                       htmlFor="message"
-                      className="block text-sm font-medium mb-2"
+                      className="block text-sm"
+                      style={{ marginBottom: "0.75rem" }}
                     >
-                      Message *
+                      Message <span className="text-accent">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -327,30 +401,37 @@ export default function Contact() {
                       onChange={handleInputChange}
                       required
                       rows={6}
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-primary transition-colors duration-300 resize-none"
+                      className="w-full text-sm resize-none transition-all"
                       placeholder="Tell me about your project, idea, or just say hello!"
+                      style={{
+                        padding: "0.875rem 1rem",
+                        backgroundColor: "rgba(0, 0, 0, 0.3)",
+                        border: "none",
+                        borderRadius: "0.5rem",
+                        boxShadow:
+                          "0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.05)"
+                      }}
                     />
                   </div>
 
-                  <motion.button
+                  <button
                     type="submit"
                     disabled={formStatus === "loading"}
-                    className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                    whileHover={{ scale: formStatus === "loading" ? 1 : 1.02 }}
-                    whileTap={{ scale: formStatus === "loading" ? 1 : 0.98 }}
+                    className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50"
+                    style={{ marginTop: "0.5rem" }}
                   >
                     {formStatus === "loading" ? (
                       <>
-                        <div className="loading-spinner w-5 h-5 border-2"></div>
+                        <div className="loading-spinner" />
                         Sending...
                       </>
                     ) : (
                       <>
-                        <Send className="w-5 h-5" />
+                        <Send className="w-4 h-4" />
                         Send Message
                       </>
                     )}
-                  </motion.button>
+                  </button>
                 </form>
               </div>
             </motion.div>
@@ -359,54 +440,48 @@ export default function Contact() {
       </section>
 
       {/* FAQ Section */}
-      <section className="section-padding-xl">
-        <div className="container-custom">
+      <section className="section-padding-xl section-alt">
+        <div className="container-custom flex flex-col items-center">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center max-w-2xl mb-20"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Frequently Asked <span className="gradient-text">Questions</span>
+            <h2 style={{ marginBottom: "2rem" }}>
+              Frequently Asked <span className="text-accent">Questions</span>
             </h2>
+            <p className="text-muted leading-relaxed">
+              Here are some common questions I receive. Feel free to reach out
+              if you have any others!
+            </p>
           </motion.div>
-          <div className="w-full flex justify-center">
-            <div className="max-w-3xl mx-auto space-y-6">
-              {[
-                {
-                  question: "What types of projects do you work on?",
-                  answer:
-                    "I work on a wide range of projects including web applications, mobile apps, APIs, and full-stack solutions. I&apos;m particularly interested in projects involving React, Node.js, Python, and modern web technologies."
-                },
-                {
-                  question: "Are you available for freelance work?",
-                  answer:
-                    "Yes! I'm open to freelance opportunities, especially during breaks from my studies. I&apos;m particularly interested in projects that allow me to learn new technologies and work with innovative teams."
-                },
-                {
-                  question: "What's your preferred tech stack?",
-                  answer:
-                    "I enjoy working with React/Next.js for frontend, Node.js/Express or Python/Django for backend, and various databases like MongoDB and PostgreSQL. However, I&apos;m always eager to learn and adapt to new technologies based on project requirements."
-                },
-                {
-                  question: "How can we collaborate?",
-                  answer:
-                    "I'm open to various forms of collaboration including internships, part-time work, open source contributions, and project partnerships. Feel free to reach out through the contact form or email to discuss opportunities!"
-                }
-              ].map((faq, index) => (
-                <AnimatedSection
-                  key={index}
-                  delay={index * 0.1}
-                  className="card p-6"
+
+          <div
+            className="w-full max-w-3xl"
+            style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}
+          >
+            {faqs.map((faq, index) => (
+              <AnimatedSection
+                key={index}
+                delay={index * 0.1}
+                style={{
+                  borderLeft: "3px solid #3b82f6",
+                  paddingLeft: "2rem",
+                  paddingTop: "0.5rem",
+                  paddingBottom: "0.5rem"
+                }}
+              >
+                <h3
+                  className="text-lg font-medium text-accent"
+                  style={{ marginBottom: "0.75rem" }}
                 >
-                  <h3 className="text-lg font-semibold mb-3 text-primary">
-                    {faq.question}
-                  </h3>
-                  <p className="text-muted leading-relaxed">{faq.answer}</p>
-                </AnimatedSection>
-              ))}
-            </div>
+                  {faq.question}
+                </h3>
+                <p className="text-muted leading-relaxed">{faq.answer}</p>
+              </AnimatedSection>
+            ))}
           </div>
         </div>
       </section>

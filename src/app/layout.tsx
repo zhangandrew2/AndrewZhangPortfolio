@@ -1,52 +1,58 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Poppins } from "next/font/google";
+import { Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"]
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"]
 });
 
 export const metadata: Metadata = {
   title: "Andrew Zhang - Portfolio",
-  description: "Computer Science Student @ UCLA | Software Engineer | Full-Stack Developer",
-  keywords: ["Andrew Zhang", "Portfolio", "Software Engineer", "UCLA", "Computer Science", "Full-Stack Developer"],
+  description:
+    "Founding Engineer @ Hemut (YC X25) | UCLA Alumni | Full-Stack Developer | Software Engineer",
+  keywords: [
+    "Andrew Zhang",
+    "Portfolio",
+    "Software Engineer",
+    "UCLA",
+    "Computer Science",
+    "Full-Stack Developer"
+  ],
   authors: [{ name: "Andrew Zhang" }],
   openGraph: {
     title: "Andrew Zhang - Portfolio",
-    description: "Computer Science Student @ UCLA | Software Engineer | Full-Stack Developer",
-    type: "website",
-  },
+    description:
+      "Founding Engineer @ Hemut (YC X25) | UCLA Alumni | Full-Stack Developer | Software Engineer",
+    type: "website"
+  }
 };
 
 export default function RootLayout({
-  children,
+  children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} antialiased`}
+        className={`${outfit.variable} ${jetbrainsMono.variable} antialiased font-sans bg-background text-foreground`}
+        style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif" }}
       >
-        <Header />
-        <main className="min-h-screen">
-          {children}
-        </main>
-        <Footer />
+        <div className="relative min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

@@ -20,213 +20,250 @@ export default function Home() {
     });
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: "easeOut" as const }
+    }
+  };
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden page-padding">
+      <section className="relative min-h-screen flex items-center justify-center">
         {/* Background */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/background.png"
             alt="Background"
             fill
-            className="object-cover opacity-30"
+            className="object-cover opacity-15"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/70 to-background"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/60 to-background" />
         </div>
 
         {/* Content */}
-        <div className="relative z-10 container-custom text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-8"
-          >
-            <div className="relative w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-primary/50 shadow-lg">
-              <Image
-                src="/user.png"
-                alt="Andrew Zhang"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-          </motion.div>
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="relative z-10 container-custom flex justify-center"
+        >
+          <div className="text-center max-w-2xl">
+            {/* Profile Image */}
+            <motion.div variants={itemVariants} className="mb-12">
+              <div className="w-32 h-32 mx-auto rounded-full overflow-hidden border-2 border-border">
+                <Image
+                  src="/user.png"
+                  alt="Andrew Zhang"
+                  width={128}
+                  height={128}
+                  className="object-cover w-full h-full"
+                  priority
+                />
+              </div>
+            </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-muted mb-4"
-          >
-            Computer Science Student @ UCLA
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
-          >
-            Hi, I&apos;m{" "}
-            <span className="gradient-text animate-gradient">Andrew</span>
-            <br />
-            Zhang!
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="text-lg md:text-xl text-muted mb-12 max-w-2xl mx-auto leading-relaxed !text-center"
-          >
-            A passionate software engineer dedicated to solving complex problems
-            through innovative solutions and cutting-edge technology.
-          </motion.p>
-          <div className="h-12 md:h-10"></div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1 }}
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
-          >
-            <Link
-              href="/portfolio"
-              className="btn-primary flex items-center gap-2 px-8 py-4 text-lg"
+            {/* Tagline */}
+            <motion.p
+              variants={itemVariants}
+              className="text-muted text-sm uppercase tracking-widest mb-8"
             >
-              View My Work
-              <ExternalLink className="w-5 h-5" />
-            </Link>
-            <Link
-              href="/AndrewZhang2025Resume.pdf"
-              download
-              className="btn-outline flex items-center gap-2 px-8 py-4 text-lg"
-            >
-              Download CV
-              <Download className="w-5 h-5" />
-            </Link>
-          </motion.div>
-          <div className="h-12 md:h-14"></div>
+              Founding Engineer @ Hemut (YC X25)
+            </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1.3 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            className="flex justify-center gap-x-5 md:space-x-16"
-          >
-            <motion.a
-              href="https://github.com/zhangandrew2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full glass hover:scale-120 transition-all duration-300"
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.95 }}
+            {/* Main Heading */}
+            <motion.h1
+              variants={itemVariants}
+              className="text-5xl md:text-6xl lg:text-7xl font-semibold"
+              style={{ marginBottom: "1.5rem" }}
             >
-              <GithubIcon className="w-6 h-6 text-foreground" />
-            </motion.a>
-            <motion.a
-              href="https://linkedin.com/in/zhangandrew2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full glass hover:scale-120 transition-all duration-300"
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <LinkedinIcon className="w-6 h-6 text-foreground" />
-            </motion.a>
-          </motion.div>
-          <div className="h-12 md:h-16"></div>
+              Hi, I&apos;m <span className="text-accent">Andrew Zhang</span>
+            </motion.h1>
 
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.4 }}
-            onClick={scrollToNext}
-            className="animate-bounce p-4 rounded-full hover:bg-primary/20 transition-colors duration-300"
-            aria-label="Scroll to next section"
-          >
-            <ArrowDown className="w-6 h-6 text-primary" />
-          </motion.button>
-        </div>
+            {/* Description */}
+            <motion.p
+              variants={itemVariants}
+              className="text-lg text-muted"
+              style={{ marginBottom: "2.5rem" }}
+            >
+              A passionate software engineer dedicated to solving complex
+              problems through innovative solutions and cutting-edge technology.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              style={{ marginBottom: "2.5rem" }}
+            >
+              <Link
+                href="/portfolio"
+                className="btn-primary flex items-center gap-2"
+              >
+                View My Work
+                <ExternalLink className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/AndrewZhang2025Resume.pdf"
+                download
+                className="btn-outline flex items-center gap-2"
+              >
+                Download CV
+                <Download className="w-4 h-4" />
+              </Link>
+            </motion.div>
+
+            {/* Social Links */}
+            <motion.div
+              variants={itemVariants}
+              className="flex justify-center gap-4"
+              style={{ marginBottom: "2rem" }}
+            >
+              <a
+                href="https://github.com/zhangandrew2"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-lg border border-border text-muted hover:text-foreground hover:border-muted transition-colors"
+              >
+                <GithubIcon className="w-5 h-5" />
+              </a>
+              <a
+                href="https://linkedin.com/in/zhangandrew2"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-lg border border-border text-muted hover:text-foreground hover:border-muted transition-colors"
+              >
+                <LinkedinIcon className="w-5 h-5" />
+              </a>
+            </motion.div>
+
+            {/* Scroll Indicator */}
+            <motion.button
+              variants={itemVariants}
+              onClick={scrollToNext}
+              className="animate-bounce text-muted hover:text-foreground transition-colors"
+              aria-label="Scroll to next section"
+            >
+              <ArrowDown className="w-5 h-5" />
+            </motion.button>
+          </div>
+        </motion.div>
       </section>
 
       {/* Quick About Section */}
-      <section className="section-padding-xl bg-card-bg/50">
-        <div className="container-custom">
-          <AnimatedSection className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              About <span className="gradient-text">Me</span>
+      <section className="section-padding-xl section-alt">
+        <div className="container-custom flex flex-col items-center">
+          <AnimatedSection
+            className="text-center max-w-2xl"
+            style={{ marginBottom: "0" }}
+          >
+            <h2 style={{ marginBottom: "1.5rem" }}>
+              About <span className="text-accent">Me</span>
             </h2>
-            <div className="w-full flex justify-center">
-              <p className="text-lg text-muted max-w-3xl leading-relaxed !text-center">
-                I&apos;m a senior at UCLA majoring in Computer Science with a
-                genuine passion for solving complex problems through innovative
-                software solutions. My academic journey has provided me with a
-                solid foundation in computer science principles and allowed me
-                to hone my technical skills across various areas of software
-                development.
-              </p>
-            </div>
+            <p
+              className="text-muted text-lg leading-relaxed"
+              style={{ marginBottom: "2rem" }}
+            >
+              I&apos;m a Founding Engineer @ Hemut (YC X25) working with real
+              time rates, optimized scheduling of drivers to loads, live
+              progress tracking, accounting, and AI-driven document parsing, for
+              carriers operating 200+ trucks across the U.S. I recently
+              graduated from UCLA majoring in Math of Computation. I have a
+              genuine passion for solving complex problems through innovative
+              software solutions. My academic journey and work experience has
+              provided me with a solid foundation in computer science principles
+              and practical software development experience.
+            </p>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12 mb-8">
-            <AnimatedSection delay={0.2} className="text-center">
-              <div className="glass rounded-lg p-10 card hover:border-primary/50">
-                <div className="text-4xl font-bold gradient-text mb-4">20+</div>
-                <h3 className="text-xl font-semibold mb-2">
-                  Projects Completed
-                </h3>
-                <p className="text-muted">
-                  From web applications to mobile apps and everything in
-                  between.
-                </p>
-              </div>
-            </AnimatedSection>
-
-            <AnimatedSection delay={0.4} className="text-center">
-              <div className="glass rounded-lg p-10 card hover:border-primary/50">
-                <div className="text-4xl font-bold gradient-text mb-4">3+</div>
-                <h3 className="text-xl font-semibold mb-2">Internships</h3>
-                <p className="text-muted">
-                  Professional experience at leading tech companies and
-                  startups.
-                </p>
-              </div>
-            </AnimatedSection>
-
-            <AnimatedSection delay={0.6} className="text-center">
-              <div className="glass rounded-lg p-10 card hover:border-primary/50">
-                <div className="text-4xl font-bold gradient-text mb-4">4+</div>
-                <h3 className="text-xl font-semibold mb-2">Years Experience</h3>
-                <p className="text-muted">
-                  Continuously learning and growing in the field of software
-                  development.
-                </p>
-              </div>
-            </AnimatedSection>
+          <div className="w-full max-w-4xl grid md:grid-cols-3 gap-8">
+            {[
+              {
+                number: "20+",
+                label: "Projects Completed",
+                desc: "From web applications to mobile apps and everything in between."
+              },
+              {
+                number: "3+",
+                label: "Internships",
+                desc: "Professional experience at leading tech companies and startups."
+              },
+              {
+                number: "4+",
+                label: "Years Experience",
+                desc: "Continuously learning and growing in the field of software development."
+              }
+            ].map((stat, index) => (
+              <AnimatedSection key={stat.label} delay={0.1 * index}>
+                <div
+                  className="card text-center h-full"
+                  style={{
+                    paddingLeft: "2.5rem",
+                    paddingRight: "2.5rem",
+                    paddingTop: "2rem",
+                    paddingBottom: "2rem"
+                  }}
+                >
+                  <div
+                    className="text-4xl font-semibold text-accent"
+                    style={{ marginBottom: "1rem" }}
+                  >
+                    {stat.number}
+                  </div>
+                  <h3
+                    className="text-lg font-medium"
+                    style={{ marginBottom: "0.75rem" }}
+                  >
+                    {stat.label}
+                  </h3>
+                  <p className="text-muted text-sm leading-relaxed">
+                    {stat.desc}
+                  </p>
+                </div>
+              </AnimatedSection>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Featured Projects Preview */}
       <section className="section-padding-xl">
-        <div className="container-custom">
-          <AnimatedSection className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Featured <span className="gradient-text">Projects</span>
+        <div className="container-custom flex flex-col items-center">
+          <AnimatedSection
+            className="text-center max-w-2xl"
+            style={{ marginBottom: "0" }}
+          >
+            <h2 style={{ marginBottom: "1rem" }}>
+              Featured <span className="text-accent">Projects</span>
             </h2>
-            <div className="w-full flex justify-center">
-              <p className="text-lg text-muted max-w-2xl text-center">
-                Here are some of my recent projects that showcase my skills and
-                experience.
-              </p>
-            </div>
+            <p
+              className="text-muted text-lg leading-relaxed"
+              style={{ marginBottom: "1.5rem" }}
+            >
+              Here are some of my recent projects that showcase my skills and
+              experience.
+            </p>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 mb-12">
+          <div
+            className="w-full max-w-5xl grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            style={{ marginBottom: "1.5rem" }}
+          >
             {[
               {
                 title: "Contact Organizer API",
@@ -251,68 +288,83 @@ export default function Home() {
             ].map((project, index) => (
               <AnimatedSection
                 key={project.title}
-                delay={index * 0.2}
+                delay={index * 0.1}
                 className="group"
               >
-                <div className="card p-6 h-full">
-                  <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden">
+                <div className="card overflow-hidden h-full">
+                  <div className="relative w-full h-48 overflow-hidden">
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-110"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted mb-4">{project.description}</p>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:text-primary-hover transition-colors duration-300 flex items-center gap-2"
+                  <div
+                    style={{
+                      paddingLeft: "2.5rem",
+                      paddingRight: "2.5rem",
+                      paddingTop: "1.5rem",
+                      paddingBottom: "1.5rem"
+                    }}
                   >
-                    View Project
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                    <h3
+                      className="text-lg font-medium"
+                      style={{ marginBottom: "1rem" }}
+                    >
+                      {project.title}
+                    </h3>
+                    <p
+                      className="text-muted text-sm leading-relaxed"
+                      style={{ marginBottom: "1.5rem" }}
+                    >
+                      {project.description}
+                    </p>
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-accent hover:text-primary-hover transition-colors"
+                    >
+                      View Project
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </AnimatedSection>
             ))}
           </div>
 
-          <AnimatedSection className="text-center">
-            <div className="h-12 md:h-10"></div>
+          <AnimatedSection className="text-center" style={{ marginTop: "0" }}>
             <Link
               href="/portfolio"
-              className="btn-primary px-8 py-4 text-lg inline-block"
+              className="btn-primary inline-flex items-center gap-2"
             >
               View All Projects
+              <ExternalLink className="w-4 h-4" />
             </Link>
           </AnimatedSection>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="section-padding-xl bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10">
-        <div className="container-custom text-center">
-          <AnimatedSection>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Ready to Work <span className="gradient-text">Together?</span>
+      <section className="section-padding-xl section-alt">
+        <div className="container-custom flex justify-center">
+          <AnimatedSection className="text-center max-w-2xl">
+            <h2 style={{ marginBottom: "2rem" }}>
+              Ready to Work <span className="text-accent">Together?</span>
             </h2>
-            <div className="w-full flex justify-center">
-              <p className="text-lg text-muted mb-8 max-w-2xl mx-auto !text-center">
-                I&apos;m always excited to take on new challenges and
-                collaborate on innovative projects. Let&apos;s create something
-                amazing together!
-              </p>
-            </div>
-            <div className="h-12 md:h-10"></div>
-            <Link
-              href="/contact"
-              className="btn-primary px-8 py-4 text-lg inline-block"
+
+            <p
+              className="text-muted text-lg leading-relaxed"
+              style={{ marginBottom: "2.5rem" }}
             >
+              I&apos;m always excited to take on new challenges and collaborate
+              on innovative projects. Let&apos;s create something amazing
+              together!
+            </p>
+
+            <Link href="/contact" className="btn-primary">
               Get In Touch
             </Link>
           </AnimatedSection>

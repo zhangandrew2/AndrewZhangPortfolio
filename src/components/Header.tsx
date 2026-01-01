@@ -13,12 +13,16 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -27,69 +31,54 @@ const Header = () => {
     { href: "/contact", label: "Contact" }
   ];
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
   return (
     <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "glass backdrop-blur-md shadow-lg" : "bg-transparent"
+        isScrolled
+          ? "bg-background/95 backdrop-blur-sm border-b border-border"
+          : "bg-transparent"
       }`}
     >
       <div className="container-custom">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <span className="text-xl font-bold gradient-text">
-              Andrew Zhang
-            </span>
+          <Link
+            href="/"
+            className="text-lg font-medium text-foreground hover:text-accent transition-colors"
+          >
+            Andrew Zhang
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-x-16">
-            {navLinks.map((link, index) => (
-              <motion.div
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
                 key={link.href}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                href={link.href}
+                className={`text-sm transition-colors ${
+                  pathname === link.href
+                    ? "text-accent"
+                    : "text-muted hover:text-foreground"
+                }`}
               >
-                <Link
-                  href={link.href}
-                  aria-current={pathname === link.href ? "page" : undefined}
-                  className={`relative transition-colors duration-300 font-medium group focus:outline-none focus-visible:outline-none ${
-                    pathname === link.href
-                      ? "text-primary"
-                      : "text-foreground hover:text-primary"
-                  }`}
-                >
-                  {link.label}
-                  <span
-                    className={`absolute left-0 bottom-0 h-0.5 bg-primary transition-all duration-300 ${
-                      pathname === link.href
-                        ? "w-full"
-                        : "w-0 group-hover:w-full"
-                    }`}
-                  ></span>
-                </Link>
-              </motion.div>
+                {link.label}
+              </Link>
             ))}
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            onClick={toggleMobileMenu}
-            className="md:hidden p-2 rounded-lg hover:bg-card-bg transition-colors duration-300"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 text-muted hover:text-foreground transition-colors"
             aria-label="Toggle mobile menu"
           >
             {isMobileMenuOpen ? (
-              <X className="w-6 h-6 text-foreground" />
+              <X className="w-5 h-5" />
             ) : (
-              <Menu className="w-6 h-6 text-foreground" />
+              <Menu className="w-5 h-5" />
             )}
           </button>
         </nav>
@@ -102,26 +91,24 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden glass backdrop-blur-md border-t border-border"
+            transition={{ duration: 0.2 }}
+            className="md:hidden bg-background border-t border-border overflow-hidden"
           >
-            <div className="container-custom py-6">
-              <div className="flex flex-col space-y-4">
-                {navLinks.map((link, index) => (
-                  <motion.div
+            <div className="container-custom py-4">
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <Link
                     key={link.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`py-3 px-4 rounded-lg text-sm transition-colors ${
+                      pathname === link.href
+                        ? "text-accent bg-card-bg"
+                        : "text-muted hover:text-foreground hover:bg-card-bg"
+                    }`}
                   >
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="block py-2 px-4 text-foreground hover:text-primary hover:bg-card-bg rounded-lg transition-all duration-300 font-medium"
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
+                    {link.label}
+                  </Link>
                 ))}
               </div>
             </div>

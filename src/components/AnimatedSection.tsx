@@ -9,6 +9,7 @@ interface AnimatedSectionProps {
   delay?: number;
   direction?: "up" | "down" | "left" | "right";
   duration?: number;
+  style?: React.CSSProperties;
 }
 
 const AnimatedSection = ({
@@ -16,20 +17,21 @@ const AnimatedSection = ({
   className = "",
   delay = 0,
   direction = "up",
-  duration = 0.6
+  duration = 0.5,
+  style
 }: AnimatedSectionProps) => {
   const getInitialPosition = () => {
     switch (direction) {
       case "up":
-        return { opacity: 0, y: 50 };
+        return { opacity: 0, y: 30 };
       case "down":
-        return { opacity: 0, y: -50 };
+        return { opacity: 0, y: -30 };
       case "left":
-        return { opacity: 0, x: -50 };
+        return { opacity: 0, x: -30 };
       case "right":
-        return { opacity: 0, x: 50 };
+        return { opacity: 0, x: 30 };
       default:
-        return { opacity: 0, y: 50 };
+        return { opacity: 0, y: 30 };
     }
   };
 
@@ -53,10 +55,11 @@ const AnimatedSection = ({
       transition={{
         duration,
         delay,
-        ease: [0.25, 0.46, 0.45, 0.94]
+        ease: [0.4, 0, 0.2, 1] // Modern easing curve
       }}
-      viewport={{ once: true, amount: 0.01, margin: "200px 0px 200px 0px" }}
+      viewport={{ once: true, amount: 0.1, margin: "-50px" }}
       className={className}
+      style={style}
     >
       {children}
     </motion.div>
