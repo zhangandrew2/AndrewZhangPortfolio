@@ -1,15 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { useZoneStore } from "@/store/useZoneStore";
+import type { ZoneId } from "@/store/useZoneStore";
+import { zones } from "@/data/zones";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const activeZone = useZoneStore((s) => s.activeZone);
+  const setActiveZone = useZoneStore((s) => s.setActiveZone);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,16 +22,28 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
+  const navItems = zones.map((zone) => ({
+    zoneId: zone.id,
+    label: zone.label,
+  }));
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/portfolio", label: "Portfolio" },
-    { href: "/contact", label: "Contact" }
-  ];
+  const handleNavClick = (zoneId: ZoneId) => {
+    setActiveZone(zoneId);
+    setIsMobileMenuOpen(false);
+
+    if (zoneId === "hero") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      document
+        .querySelector(`[data-zone="${zoneId}"]`)
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleLogoClick = () => {
+    setActiveZone("hero");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <motion.header
@@ -45,27 +59,27 @@ const Header = () => {
       <div className="container-custom">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link
-            href="/"
+          <button
+            onClick={handleLogoClick}
             className="text-lg font-medium text-foreground hover:text-accent transition-colors"
           >
             Andrew Zhang
-          </Link>
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
+            {navItems.map((item) => (
+              <button
+                key={item.zoneId}
+                onClick={() => handleNavClick(item.zoneId)}
                 className={`text-sm transition-colors ${
-                  pathname === link.href
+                  activeZone === item.zoneId
                     ? "text-accent"
                     : "text-muted hover:text-foreground"
                 }`}
               >
-                {link.label}
-              </Link>
+                {item.label}
+              </button>
             ))}
           </div>
 
@@ -96,19 +110,18 @@ const Header = () => {
           >
             <div className="container-custom py-4">
               <div className="flex flex-col gap-1">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`py-3 px-4 rounded-lg text-sm transition-colors ${
-                      pathname === link.href
+                {navItems.map((item) => (
+                  <button
+                    key={item.zoneId}
+                    onClick={() => handleNavClick(item.zoneId)}
+                    className={`py-3 px-4 rounded-lg text-sm transition-colors text-left ${
+                      activeZone === item.zoneId
                         ? "text-accent bg-card-bg"
                         : "text-muted hover:text-foreground hover:bg-card-bg"
                     }`}
                   >
-                    {link.label}
-                  </Link>
+                    {item.label}
+                  </button>
                 ))}
               </div>
             </div>
