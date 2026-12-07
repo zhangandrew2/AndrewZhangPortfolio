@@ -2,7 +2,7 @@ import type { Education } from '@/types/content';
 
 export const education: Education = {
   school: 'University of California, Los Angeles (UCLA)',
-  degree: 'Bachelor of Science in Computer Science',
+  degree: 'B.S. Mathematics of Computation',
   period: 'Sep 2021 - Dec 2025',
   location: 'Los Angeles, CA',
   courses: [
