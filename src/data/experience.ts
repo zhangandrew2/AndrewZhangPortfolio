@@ -5,11 +5,12 @@ export const experiences: Experience[] = [
     company: 'Hemut (YC X25)',
     position: 'Founding Engineer',
     period: 'July 2025 - Present',
-    location: 'Rockford, IL',
+    location: 'Illinois → California',
     description: [
-      "Building AWS-hosted micro-services (FastAPI + PostgreSQL back-end, Next.js front-end) that power Hemut's unified trucking management system(TMS): price quoting based off real time rates, optimized scheduling of drivers to loads, live progress tracking, accounting, and AI-driven document parsing, for carriers operating 200+ trucks across the U.S.",
-      'Automated dispatcher call handling with a real-time voice agent built on Twilio, OpenAI Whisper (multilingual speech-to-text), LLM-driven orchestration, and ElevenLabs TTS, integrated with PostgreSQL, Redis, S3, and Pinecone for contextual retrieval processing 1M+ events/day, cutting dispatcher administration time by 60%',
-      "Implemented a real-time load tracking system by integrating trucks' Electronic Logging Devices (ELDs) with Google Maps API for geospatial visualization and WebSockets for live location updates, enabling dispatchers and customers to monitor shipments in transit with minimal latency",
+      'Owned the RFP bid-pricing product end to end: up to 100K freight lanes a week at peak, with carriers’ bid prep cut from hours (sometimes a full day) to about a minute.',
+      'Led the accounting module (invoicing, driver settlements, rate cards, factoring, QuickBooks sync), now running about 50 invoices a day and weekly pay for about 80 drivers at an 80-truck carrier.',
+      'Hired 5 engineers, supervised a junior engineer and 3 interns, and now sit in the four-person group that organizes the engineering team’s work.',
+      'Run field sales alongside engineering: 100+ in-person carrier visits and 500+ cold calls, including one customer sourced and closed solo.',
     ],
   },
   {

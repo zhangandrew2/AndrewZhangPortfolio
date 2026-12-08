@@ -1,73 +1,30 @@
-import type { Metadata } from "next";
-import { Outfit, JetBrains_Mono } from "next/font/google";
-import { headers } from "next/headers";
-import { userAgent } from "next/server";
-import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { DeviceProvider } from "@/providers/DeviceProvider";
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"]
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"]
-});
+import type { Metadata } from 'next';
+import './globals.css';
+import Shell from '@/components/Shell';
 
 export const metadata: Metadata = {
-  title: "Andrew Zhang - Portfolio",
+  title: 'Andrew Zhang — ~/andrew-zhang',
   description:
-    "Founding Engineer @ Hemut (YC X25) | UCLA Alumni | Full-Stack Developer | Software Engineer",
-  keywords: [
-    "Andrew Zhang",
-    "Portfolio",
-    "Software Engineer",
-    "UCLA",
-    "Computer Science",
-    "Full-Stack Developer"
-  ],
-  authors: [{ name: "Andrew Zhang" }],
+    'Founding Engineer at Hemut (YC X25). I build the operating system trucking companies run on, and sell it yard by yard.',
+  authors: [{ name: 'Andrew Zhang' }],
   openGraph: {
-    title: "Andrew Zhang - Portfolio",
-    description:
-      "Founding Engineer @ Hemut (YC X25) | UCLA Alumni | Full-Stack Developer | Software Engineer",
-    type: "website"
-  }
+    title: 'Andrew Zhang',
+    description: 'Founding Engineer at Hemut (YC X25). UCLA, B.S. Mathematics of Computation.',
+    type: 'website',
+  },
 };
 
-export default async function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const headersList = await headers();
-  const { device } = userAgent({ headers: headersList });
+// Applies the saved theme before first paint so there is no flash.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t!=='ink'&&t!=='paper'){t=matchMedia('(prefers-color-scheme: dark)').matches?'ink':'paper'}document.documentElement.dataset.theme=t}catch(e){}`;
 
-  const deviceType =
-    device.type === 'mobile'
-      ? 'mobile'
-      : device.type === 'tablet'
-        ? 'tablet'
-        : 'desktop';
-
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${outfit.variable} ${jetbrainsMono.variable} antialiased font-sans bg-background text-foreground`}
-        style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif" }}
-      >
-        <DeviceProvider deviceType={deviceType}>
-          <div className="relative min-h-screen flex flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </DeviceProvider>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <Shell>{children}</Shell>
       </body>
     </html>
   );
