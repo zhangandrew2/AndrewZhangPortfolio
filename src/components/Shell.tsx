@@ -169,7 +169,7 @@ function Sidebar({ activeHref }: { activeHref: string }) {
       {nowPlaying && (
         <Link href="/music" className="group mt-6 block px-2.5">
           <div className="flex items-center gap-2 pb-2 text-[11px] tracking-widest text-dim">
-            {nowPlaying.isPlaying ? 'NOW PLAYING' : 'LAST PLAYED'}
+            {nowPlaying.label ?? (nowPlaying.isPlaying ? 'NOW PLAYING' : 'LAST PLAYED')}
             {nowPlaying.isPlaying && (
               <span className="eq text-accent" aria-hidden="true">
                 <span />
@@ -185,12 +185,14 @@ function Sidebar({ activeHref }: { activeHref: string }) {
           />
           <div className="truncate pt-2 text-xs font-bold">{nowPlaying.track.title}</div>
           <div className="truncate text-[11px] text-dim">{nowPlaying.track.artist}</div>
+          {!nowPlaying.label && (
           <div className="mt-2 h-0.5 bg-line">
             <div
               className="h-0.5 bg-accent transition-[width] duration-1000 ease-linear"
               style={{ width: `${(seconds / nowPlaying.track.duration) * 100}%` }}
             />
           </div>
+          )}
         </Link>
       )}
 

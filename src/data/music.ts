@@ -26,6 +26,8 @@ export interface NowPlaying {
   isPlaying: boolean;
   /** seconds into the track */
   progress: number;
+  /** Overrides the NOW PLAYING / LAST PLAYED heading, e.g. for a snapshot. */
+  label?: string;
 }
 
 export interface MusicData {
@@ -96,7 +98,7 @@ const r = (id: string, title: string, artist: string, album: string, duration: n
  */
 export const snapshotMusic: MusicData = {
   source: 'snapshot',
-  nowPlaying: null,
+  nowPlaying: null, // filled in below from the most-played track
   minutesThisYear: 30966,
   top: {
     short: [
@@ -131,7 +133,6 @@ export const snapshotMusic: MusicData = {
       r("65FftemJ1DbbZ45DUfHJXE", "OMG", "NewJeans", "NewJeans 'OMG'", 212, 158),
       r("6SG8lh7fWQ2bahP5WBYePn", "We don't talk together (Prod. by SUGA)", "Heize", "We don't talk together", 199, 155),
       r("6wBpO4Xc4YgShnENGSFA1M", "Sour Grapes", "LE SSERAFIM", "FEARLESS", 197, 144),
-      r("0Oc6195jiyXl4xqtRQn1RB", "You Are A Pirate", "Chris Allen Hess", "You Are A Pirate", 116, 144),
       r("0bMoNdAnxNR0OuQbGDovrr", "ANTIFRAGILE", "LE SSERAFIM", "UNFORGIVEN", 184, 144),
       r("1LkxTuEZPsNAOhNLaZ2NOw", "EASY", "LE SSERAFIM", "CRAZY", 165, 143),
     ],
@@ -143,6 +144,15 @@ export const snapshotMusic: MusicData = {
     { name: "Ariana Grande", genre: "pop", url: "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR" },
     { name: "Sabrina Carpenter", genre: "pop", url: "https://open.spotify.com/artist/74KM79TiuVKeVCqs8QtB0B" },
   ],
+};
+
+// Without a live connection there is no real "now playing", so the player
+// shows the most-played track of the last four weeks and says so.
+snapshotMusic.nowPlaying = {
+  track: snapshotMusic.top.short[0],
+  isPlaying: false,
+  progress: 0,
+  label: 'ON REPEAT',
 };
 
 export const fallbackMusic: MusicData =

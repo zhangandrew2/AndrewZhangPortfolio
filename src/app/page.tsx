@@ -95,7 +95,7 @@ export default function Home() {
               >
                 <span className={`h-[7px] w-[7px] rounded-full bg-accent ${nowPlaying.isPlaying ? 'ping' : ''}`} />
                 <span>
-                  {nowPlaying.isPlaying ? 'Listening now' : 'Last played'} —{' '}
+                  {nowPlaying.label ? 'On repeat' : nowPlaying.isPlaying ? 'Listening now' : 'Last played'} —{' '}
                   <span className="font-medium text-ink group-hover:underline">{nowPlaying.track.title}</span> ·{' '}
                   {nowPlaying.track.artist}
                 </span>

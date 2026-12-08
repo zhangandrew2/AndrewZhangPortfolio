@@ -41,9 +41,40 @@ async function accessToken(): Promise<string> {
   return (await res.json()).access_token;
 }
 
+/**
+ * Looks up album art through Spotify's public oEmbed endpoint, which needs no
+ * credentials. Any track whose lookup fails keeps the cover it already has.
+ */
+async function withCovers(data: MusicData): Promise<MusicData> {
+  const all = [...data.top.short, ...data.top.medium, ...data.top.long];
+  const ids = [...new Set(all.filter((t) => t.url && t.cover.startsWith('/')).map((t) => t.id))];
+  const found = new Map<string, string>();
+  await Promise.all(
+    ids.map(async (id) => {
+      try {
+        const res = await fetch(`https://open.spotify.com/oembed?url=spotify:track:${id}`, {
+          next: { revalidate: 86400 },
+        });
+        if (!res.ok) return;
+        const url = (await res.json()).thumbnail_url;
+        if (typeof url === 'string' && url.startsWith('https://')) found.set(id, url);
+      } catch {
+        // leave the placeholder
+      }
+    }),
+  );
+  if (found.size === 0) return data;
+  const fix = (t: Track): Track => (found.has(t.id) ? { ...t, cover: found.get(t.id)! } : t);
+  return {
+    ...data,
+    nowPlaying: data.nowPlaying && { ...data.nowPlaying, track: fix(data.nowPlaying.track) },
+    top: { short: data.top.short.map(fix), medium: data.top.medium.map(fix), long: data.top.long.map(fix) },
+  };
+}
+
 export async function GET() {
   if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) {
-    return NextResponse.json(fallbackMusic);
+    return NextResponse.json(fallbackMusic.source === 'snapshot' ? await withCovers(fallbackMusic) : fallbackMusic);
   }
 
   try {

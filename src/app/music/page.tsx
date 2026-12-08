@@ -168,7 +168,7 @@ export default function MusicPage() {
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-[11px] tracking-widest text-accent">
-                  {np.isPlaying ? '● NOW PLAYING' : '○ LAST PLAYED'}
+                  {np.label ? `● ${np.label}` : np.isPlaying ? '● NOW PLAYING' : '○ LAST PLAYED'}
                 </div>
                 <div className="pt-1.5 font-sans text-lg font-semibold leading-tight">{np.track.title}</div>
                 <div className="pt-1 text-xs text-dim">
@@ -182,6 +182,7 @@ export default function MusicPage() {
                 </div>
               </div>
             </div>
+            {!np.label && (
             <div>
               <div className="overflow-hidden whitespace-nowrap text-xs" aria-hidden="true">
                 <span className="font-bold text-accent">{'━'.repeat(played)}●</span>
@@ -199,6 +200,7 @@ export default function MusicPage() {
                 <span>{formatDuration(np.track.duration)}</span>
               </div>
             </div>
+            )}
           </>
         )}
 

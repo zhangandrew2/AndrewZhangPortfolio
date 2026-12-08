@@ -16,13 +16,16 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         const res = await fetch('/api/spotify');
         if (!res.ok) return;
         const json = (await res.json()) as MusicData;
-        if (!cancelled && json.source === 'spotify') setData(json);
+        if (cancelled) return;
+        if (json.source === 'spotify' || json.source === 'snapshot') setData(json);
+        // Only a live connection changes between polls.
+        if (json.source !== 'spotify') clearInterval(id);
       } catch {
         // keep whatever we have
       }
     };
-    load();
     const id = setInterval(load, 30_000);
+    load();
     return () => {
       cancelled = true;
       clearInterval(id);
