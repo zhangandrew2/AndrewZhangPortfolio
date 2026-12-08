@@ -20,7 +20,13 @@ const thumbs = (trips.length >= 3 ? [...trips].reverse() : places)
   .flatMap((p) => (trips.length >= 3 ? p.photos.slice(0, 1) : p.photos).map((photo) => ({ place: p, photo })))
   .slice(0, 4);
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const statLine = `${plural(placeStats.countries, 'country', 'countries')} · ${plural(placeStats.cities, 'city', 'cities')} · ${plural(placeStats.photos, 'picture', 'pictures')}`;
+const statLine = [
+  placeStats.countries > 1 ? plural(placeStats.countries, 'country', 'countries') : '',
+  plural(placeStats.cities, 'city', 'cities'),
+  plural(placeStats.photos, 'illustration', 'illustrations'),
+]
+  .filter(Boolean)
+  .join(' · ');
 
 const years = (period: string) =>
   period
@@ -186,7 +192,7 @@ export default function Home() {
                 ))}
               </div>
               <p className="pt-2 font-mono text-[11px] text-dim">
-                {latest ? `latest: ${latest.city}, ${formatWhen(latest.when)} · ` : 'more trips coming · '}
+                {latest ? `latest: ${latest.city}, ${formatWhen(latest.when)} · ` : 'where I’ve lived and worked · '}
                 <Link href="/places" className="underline underline-offset-2 hover:text-ink">
                   open places.geojson →
                 </Link>

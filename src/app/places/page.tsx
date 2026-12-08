@@ -7,7 +7,7 @@ import Link from 'next/link';
 import WorldMap from '@/components/WorldMap';
 import { isTyping, useListKeys } from '@/lib/useListKeys';
 import { useMusic } from '@/lib/music';
-import { places, placeStats, kmFromHome, formatWhen, formatCoords, type Place } from '@/data/places';
+import { PLACES_ARE_SAMPLE, places, placeStats, kmFromHome, formatWhen, formatCoords, type Place } from '@/data/places';
 
 const K = ({ children }: { children: string }) => <span className="text-key">&quot;{children}&quot;</span>;
 const S = ({ children }: { children: string }) => <span className="text-accent">&quot;{children}&quot;</span>;
@@ -103,7 +103,9 @@ function Places() {
         className="shrink-0 border-t border-line py-4 text-[12.5px] leading-[1.72] lg:w-[430px] lg:border-r lg:border-t-0"
       >
         <h1 className="px-[18px] pb-2.5 font-normal text-dim">
-          {'// every place I’ve been. pick a line to fly there.'}
+          {PLACES_ARE_SAMPLE
+            ? '// every place I’ve been. pick a line to fly there.'
+            : '// where I’ve lived and worked. pick a line to fly there.'}
         </h1>
         {line(
           <>
@@ -135,7 +137,7 @@ function Places() {
           <span className="kbd">j</span> <span className="kbd">k</span> step through places ·{' '}
           <span className="kbd">space</span> opens the photo
           <br />
-          {placeStats.cities} features · {placeStats.photos} pictures (illustrations until the real photos are in)
+          {placeStats.cities} features · {placeStats.photos} illustrations
         </p>
       </section>
 
@@ -157,7 +159,7 @@ function Places() {
               className="h-[220px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] sm:h-[268px]"
             />
             <span className="absolute bottom-2.5 left-2.5 rounded bg-black/75 px-2 py-1 font-mono text-[11px] text-white">
-              1 / {p.photoCount} · illustration
+              1 / {p.photoCount}
             </span>
           </button>
           {p.photos.length > 1 && (
