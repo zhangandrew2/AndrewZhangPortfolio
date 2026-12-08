@@ -28,9 +28,10 @@ Everything lives in `src/data`.
 - `places.ts`: Los Angeles and Rockford are real. Entries marked `sample: true`
   are placeholders and stay hidden. Add real trips without that flag. Pictures
   in `public/mock` are illustrations; point `photos[].src` at real images.
-- `music.ts`: invented sample tracks, hidden on the live site. The music page,
-  the sidebar player and the home "on repeat" list appear once Spotify is
-  connected.
+- `music.ts`: `snapshotMusic` is a one-time copy of the real most-played tracks
+  (four weeks to 8 Dec 2026) and is what the site shows. Connecting Spotify
+  replaces it with live data, cover art and now playing. The invented sample
+  tracks only appear in the preview mode below.
 
 To preview the full design with the sample trips and songs:
 

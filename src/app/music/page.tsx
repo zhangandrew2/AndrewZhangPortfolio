@@ -23,7 +23,11 @@ export default function MusicPage() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (isTyping(e) || e.metaKey || e.ctrlKey || document.querySelector('[data-overlay]')) return;
-      if (e.key === 'r') setRange((r) => ranges[(ranges.indexOf(r) + 1) % ranges.length]);
+      if (e.key === 'r')
+        setRange((r) => {
+          const live = ranges.filter((x) => top[x].length > 0);
+          return live[(live.indexOf(r) + 1) % live.length] ?? r;
+        });
       else if (e.key === 'Enter') {
         const url = tracks[index]?.url;
         if (url) window.open(url, '_blank', 'noopener');
@@ -31,7 +35,7 @@ export default function MusicPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [tracks, index]);
+  }, [tracks, index, top]);
 
   if (tracks.length === 0) {
     return (
@@ -58,7 +62,7 @@ export default function MusicPage() {
       <section className="flex min-w-0 flex-1 flex-col gap-1 px-3 py-5 sm:px-6">
         <h1 className="flex flex-wrap items-center gap-x-2 px-2.5 pb-2 text-[13px] font-normal">
           <span className="text-dim">$</span> spotify top-tracks
-          {ranges.map((r) => (
+          {ranges.filter((r) => top[r].length > 0).map((r) => (
             <button
               key={r}
               type="button"
@@ -144,10 +148,15 @@ export default function MusicPage() {
           range · <span className="kbd">enter</span> opens the track in Spotify
           <br />
           {tracks.length} tracks · {formatDuration(total)} ·{' '}
-          {source === 'spotify' ? 'live from Spotify' : 'sample data'}
+          {source === 'spotify'
+            ? 'live from Spotify'
+            : source === 'snapshot'
+              ? 'most played over the four weeks to 8 Dec 2026, from Spotify'
+              : 'sample data'}
         </p>
       </section>
 
+      {(np || artists.length > 0 || heardIn.length > 0) && (
       <aside className="flex shrink-0 flex-col gap-5 border-t border-line bg-panel px-6 py-6 lg:w-[350px] lg:border-l lg:border-t-0">
         {np && (
           <>
@@ -207,6 +216,7 @@ export default function MusicPage() {
           </div>
         )}
 
+        {heardIn.length > 0 && (
         <div>
           <h2 className="pb-1.5 text-[11px] font-normal tracking-widest text-dim">HEARD IN</h2>
           <ul>
@@ -224,7 +234,9 @@ export default function MusicPage() {
             ))}
           </ul>
         </div>
+        )}
       </aside>
+      )}
     </div>
   );
 }

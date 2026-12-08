@@ -29,7 +29,7 @@ export interface NowPlaying {
 }
 
 export interface MusicData {
-  source: 'none' | 'sample' | 'spotify';
+  source: 'none' | 'sample' | 'snapshot' | 'spotify';
   nowPlaying: NowPlaying | null;
   top: Record<Range, Track[]>;
   artists: Artist[];
@@ -76,16 +76,45 @@ export const sampleMusic: MusicData = {
   ],
 };
 
-/** What visitors see until Spotify is connected: nothing invented. */
-export const emptyMusic: MusicData = {
-  source: 'none',
+const r = (id: string, title: string, artist: string, album: string, duration: number): Track => ({
+  id,
+  title,
+  artist,
+  album,
+  cover: '/cover-none.svg',
+  duration,
+  url: `https://open.spotify.com/track/${id}`,
+});
+
+/**
+ * Most-played tracks over the four weeks to 8 Dec 2026, copied once from
+ * Spotify. Shown until the live API route has credentials, which then keeps
+ * this current and adds cover art, now playing and the longer ranges.
+ */
+export const snapshotMusic: MusicData = {
+  source: 'snapshot',
   nowPlaying: null,
-  top: { short: [], medium: [], long: [] },
+  top: {
+    short: [
+      r('7scFxt9VhL4FJwuPSfRlfN', "Choosin' Texas", 'Ella Langley', 'Dandelion', 232),
+      r('13HD3tYTiz8oSRxWzXEq7g', 'Be Her', 'Ella Langley', 'Dandelion', 217),
+      r('5Hijdt7rmbj9fUJdXEs6Nz', '(It Goes Like) Nanana', 'Peggy Gou', '(It Goes Like) Nanana', 368),
+      r('0IEXxwsZk1qf39V1xR4bWE', 'Without U - Radio Edit', 'Silva Bumpa, Megan Wroe', 'Without U', 169),
+      r('1KtD0xaLAikgIt5tPbteZQ', 'Thinking About You (feat. Ayah Marar)', 'Calvin Harris, Ayah Marar', '18 Months', 248),
+      r('77kMHM0D2MgGTjoL2308Lm', 'Innerbloom', 'RÜFÜS DU SOL', 'Bloom', 578),
+      r('5fEg39wxUxNG9Ig5cFpWlc', 'It Gets Better - Forever Mix', 'KETTAMA', 'Archangel', 253),
+      r('53mNFIZypKLnQlQyw3DKAo', 'Too Late', 'Shankz', 'Too Late', 240),
+      r('2vlDrKpOC0eSTqTDRcbYyw', 'This Is What You Came For', 'Calvin Harris, Rihanna', '96 Months', 222),
+      r('78nx0HDJIFD5xDq2L5420Z', 'Blessings', 'Calvin Harris, Clementine Douglas', 'Blessings', 220),
+    ],
+    medium: [],
+    long: [],
+  },
   artists: [],
 };
 
 export const fallbackMusic: MusicData =
-  process.env.NEXT_PUBLIC_SHOW_SAMPLE === '1' ? sampleMusic : emptyMusic;
+  process.env.NEXT_PUBLIC_SHOW_SAMPLE === '1' ? sampleMusic : snapshotMusic;
 
 export const rangeLabels: Record<Range, { flag: string; label: string }> = {
   short: { flag: '4w', label: 'last 4 weeks' },
