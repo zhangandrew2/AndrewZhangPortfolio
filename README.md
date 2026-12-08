@@ -25,15 +25,22 @@ npm run dev
 Everything lives in `src/data`.
 
 - `experience.ts`, `education.ts`, `skills.ts`, `projects.ts`, `contact.ts` are real.
-- `places.ts` is **sample data** (only Los Angeles and Rockford are real) and the
-  pictures in `public/mock` are illustrations. Replace the entries and point
-  `photos[].src` at real images.
-- `music.ts` is **sample data** used until Spotify is connected.
+- `places.ts`: Los Angeles and Rockford are real. Entries marked `sample: true`
+  are placeholders and stay hidden. Add real trips without that flag. Pictures
+  in `public/mock` are illustrations; point `photos[].src` at real images.
+- `music.ts`: invented sample tracks, hidden on the live site. The music page,
+  the sidebar player and the home "on repeat" list appear once Spotify is
+  connected.
+
+To preview the full design with the sample trips and songs:
+
+```bash
+NEXT_PUBLIC_SHOW_SAMPLE=1 npm run dev
+```
 
 ## Spotify
 
-`/api/spotify` returns live data when these environment variables are set, and
-the sample data otherwise:
+`/api/spotify` returns live data when these environment variables are set:
 
 ```
 SPOTIFY_CLIENT_ID

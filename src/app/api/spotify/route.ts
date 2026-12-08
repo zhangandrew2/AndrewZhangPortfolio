@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { sampleMusic, type Artist, type MusicData, type Range, type Track } from '@/data/music';
+import { fallbackMusic, type Artist, type MusicData, type Range, type Track } from '@/data/music';
 
-// Set these three in the deployment environment to switch from sample data to
-// live Spotify data. The refresh token needs the scopes
+// Set these three in the deployment environment to turn on live Spotify data.
+// Without them the music sections stay hidden. The refresh token needs the scopes
 // user-read-currently-playing, user-read-recently-played and user-top-read.
 const { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } = process.env;
 
@@ -43,7 +43,7 @@ async function accessToken(): Promise<string> {
 
 export async function GET() {
   if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) {
-    return NextResponse.json(sampleMusic);
+    return NextResponse.json(fallbackMusic);
   }
 
   try {
@@ -99,6 +99,6 @@ export async function GET() {
     return NextResponse.json(data);
   } catch (err) {
     console.error(err);
-    return NextResponse.json(sampleMusic);
+    return NextResponse.json(fallbackMusic);
   }
 }

@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { places } from '@/data/places';
+import { useMusic } from '@/lib/music';
 import { contactInfo, socialLinks, resumePath } from '@/data/contact';
 
 interface Command {
@@ -47,6 +48,7 @@ export default function CommandPalette({
   const [index, setIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const hasMusic = useMusic().top.short.length > 0;
 
   const commands = useMemo<Command[]>(() => {
     const go = (href: string) => () => {
@@ -57,8 +59,11 @@ export default function CommandPalette({
       window.open(href, '_blank', 'noopener');
       onClose();
     };
+    const music: Command[] = hasMusic
+      ? [{ glyph: '♪', label: 'Play what Andrew has on repeat', hint: 'g m', run: go('/music') }]
+      : [];
     return [
-      { glyph: '♪', label: 'Play what Andrew has on repeat', hint: 'g m', run: go('/music') },
+      ...music,
       { glyph: '◍', label: 'Open places.geojson — the map', hint: 'g p', run: go('/places') },
       { glyph: '●', label: 'Open work.log — experience', hint: 'g w', run: go('/work') },
       { glyph: '≡', label: 'Open stack.toml — skills and projects', hint: 'g s', run: go('/stack') },
@@ -93,7 +98,7 @@ export default function CommandPalette({
         run: go(`/places?p=${p.id}`),
       })),
     ];
-  }, [router, onClose, toggleTheme, theme, copied]);
+  }, [router, onClose, toggleTheme, theme, copied, hasMusic]);
 
   const results = useMemo(
     () =>

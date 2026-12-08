@@ -1,7 +1,9 @@
-// SAMPLE DATA: every place except Los Angeles and Rockford is a placeholder,
-// and all pictures in /public/mock are illustrations. Replace with real trips
-// and photos; nothing else in the app needs to change.
-export const PLACES_ARE_SAMPLE = true;
+// Only Los Angeles and Rockford are real. Entries marked `sample: true` are
+// placeholders that are hidden unless NEXT_PUBLIC_SHOW_SAMPLE=1 (used to
+// preview the full design). Pictures in /public/mock are illustrations.
+// Add real trips here, without `sample`, and they appear on the site.
+export const SHOW_SAMPLE = process.env.NEXT_PUBLIC_SHOW_SAMPLE === '1';
+export const PLACES_ARE_SAMPLE = SHOW_SAMPLE;
 
 export interface Photo {
   src: string;
@@ -22,16 +24,17 @@ export interface Place {
   onRepeat?: string;
   home?: boolean;
   why?: string;
+  sample?: boolean;
 }
 
-export const places: Place[] = [
+const allPlaces: Place[] = [
   {
     id: 'los-angeles',
     city: 'Los Angeles',
     country: 'United States',
     coordinates: [-118.24, 34.05],
     when: 'home',
-    photoCount: 22,
+    photoCount: 4,
     home: true,
     photos: [
       { src: '/mock/la-palms.svg', alt: 'Palm trees at sunset in Los Angeles' },
@@ -39,8 +42,7 @@ export const places: Place[] = [
       { src: '/mock/la-pier.svg', alt: 'Ferris wheel on the pier' },
       { src: '/mock/ucla.svg', alt: 'Brick hall on the UCLA campus' },
     ],
-    note: 'Home base. Four years at UCLA and I still stop for the sunset.',
-    onRepeat: 'Marine Layer',
+    note: 'Home base. UCLA, 2021 to 2025.',
   },
   {
     id: 'rockford',
@@ -48,14 +50,14 @@ export const places: Place[] = [
     country: 'United States',
     coordinates: [-89.09, 42.27],
     when: '2025-07',
-    photoCount: 6,
+    photoCount: 1,
     why: 'Hemut',
     photos: [{ src: '/mock/rockford-truck.svg', alt: 'A truck on a Midwest interstate' }],
-    note: 'Where Hemut is. Flat, friendly, and full of trucks.',
-    onRepeat: 'Interstate 39',
+    note: 'Where Hemut is based.',
   },
   {
     id: 'seoul',
+    sample: true,
     city: 'Seoul',
     country: 'South Korea',
     coordinates: [126.98, 37.57],
@@ -69,6 +71,7 @@ export const places: Place[] = [
   },
   {
     id: 'mexico-city',
+    sample: true,
     city: 'Mexico City',
     country: 'Mexico',
     coordinates: [-99.13, 19.43],
@@ -80,6 +83,7 @@ export const places: Place[] = [
   },
   {
     id: 'reykjavik',
+    sample: true,
     city: 'Reykjavík',
     country: 'Iceland',
     coordinates: [-21.94, 64.15],
@@ -94,6 +98,7 @@ export const places: Place[] = [
   },
   {
     id: 'lisbon',
+    sample: true,
     city: 'Lisbon',
     country: 'Portugal',
     coordinates: [-9.14, 38.72],
@@ -108,6 +113,7 @@ export const places: Place[] = [
   },
   {
     id: 'kyoto',
+    sample: true,
     city: 'Kyoto',
     country: 'Japan',
     coordinates: [135.77, 35.01],
@@ -121,6 +127,7 @@ export const places: Place[] = [
   },
   {
     id: 'tokyo',
+    sample: true,
     city: 'Tokyo',
     country: 'Japan',
     coordinates: [139.69, 35.68],
@@ -134,6 +141,8 @@ export const places: Place[] = [
     onRepeat: 'Night Bus to Shibuya',
   },
 ];
+
+export const places: Place[] = allPlaces.filter((p) => SHOW_SAMPLE || !p.sample);
 
 export const home = places.find((p) => p.home)!;
 

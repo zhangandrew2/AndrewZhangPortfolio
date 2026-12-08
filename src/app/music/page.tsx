@@ -33,6 +33,20 @@ export default function MusicPage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [tracks, index]);
 
+  if (tracks.length === 0) {
+    return (
+      <div className="px-6 py-6 text-[13px] leading-[1.9]">
+        <h1 className="font-normal">
+          <span className="text-dim">$</span> spotify top-tracks
+        </h1>
+        <p className="text-dim">not connected yet — check back soon.</p>
+        <p>
+          <span className="text-dim">$</span> <span className="caret" aria-hidden="true" />
+        </p>
+      </div>
+    );
+  }
+
   const max = Math.max(...tracks.map((t) => t.plays ?? 0));
   const total = tracks.reduce((n, t) => n + t.duration, 0);
   const heardIn = places.filter((p) => p.onRepeat);
@@ -130,7 +144,7 @@ export default function MusicPage() {
           range · <span className="kbd">enter</span> opens the track in Spotify
           <br />
           {tracks.length} tracks · {formatDuration(total)} ·{' '}
-          {source === 'spotify' ? 'live from Spotify' : 'sample data until Spotify is connected'}
+          {source === 'spotify' ? 'live from Spotify' : 'sample data'}
         </p>
       </section>
 

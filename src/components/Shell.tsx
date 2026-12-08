@@ -74,8 +74,10 @@ function Frame({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [palette, router, toggleTheme]);
 
+  const { top } = useMusic();
+  const hasMusic = top.short.length > 0;
   const active = fileFor(pathname);
-  const tabs = files.filter((f) => !f.external);
+  const tabs = files.filter((f) => !f.external && (hasMusic || f.href !== '/music' || active.href === '/music'));
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
@@ -135,13 +137,14 @@ function Frame({ children }: { children: React.ReactNode }) {
 }
 
 function Sidebar({ activeHref }: { activeHref: string }) {
-  const { nowPlaying } = useMusic();
+  const { nowPlaying, top } = useMusic();
   const seconds = useProgress(nowPlaying);
+  const hasMusic = top.short.length > 0;
 
   return (
     <aside className="hidden w-[220px] shrink-0 flex-col gap-0.5 border-r border-line px-3.5 py-6 md:flex">
       <div className="px-2.5 pb-2.5 text-[11px] tracking-widest text-dim">~/ANDREW-ZHANG</div>
-      {files.map((f) => {
+      {files.filter((f) => hasMusic || f.href !== '/music').map((f) => {
         const on = f.href === activeHref;
         const cls = `flex justify-between rounded-[5px] px-2.5 py-[5px] transition-colors ${
           on ? 'bg-sunken font-medium' : 'hover:bg-sunken/60'

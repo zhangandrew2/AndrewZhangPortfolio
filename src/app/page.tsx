@@ -13,7 +13,12 @@ const email = contactInfo.find((c) => c.label === 'Email')!;
 const links = socialLinks.filter((s) => s.label !== 'Facebook');
 const tools = ['Python', 'TypeScript', 'FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'AWS'];
 const latest = [...places].filter((p) => !p.home && !p.why).sort((a, b) => b.when.localeCompare(a.when))[0];
-const thumbs = ['tokyo', 'lisbon', 'reykjavik', 'los-angeles'].map((id) => places.find((p) => p.id === id)!);
+const trips = places.filter((p) => !p.home && !p.why);
+const thumbs = (trips.length >= 3 ? [...trips].reverse() : places)
+  .flatMap((p) => (trips.length >= 3 ? p.photos.slice(0, 1) : p.photos).map((photo) => ({ place: p, photo })))
+  .slice(0, 4);
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const statLine = `${plural(placeStats.countries, 'country', 'countries')} · ${plural(placeStats.cities, 'city', 'cities')} · ${plural(placeStats.photos, 'picture', 'pictures')}`;
 
 const years = (period: string) =>
   period
@@ -31,11 +36,8 @@ Computation. Based in Los Angeles.
 ${experiences.map((e) => `- ${years(e.period).padEnd(10)} ${e.company} — ${e.position}`).join('\n')}
 
 ## places
-${placeStats.countries} countries · ${placeStats.cities} cities · ${placeStats.photos} photos
+${statLine}
 see [places.geojson](/places)
-
-## on repeat
-see [on-repeat.m3u](/music)
 
 ## contact
 ${email.value}
@@ -151,19 +153,17 @@ export default function Home() {
             <section className="rise" style={{ '--i': 2 } as React.CSSProperties}>
               <div className="flex justify-between pb-2.5 font-mono text-xs text-dim">
                 <h2>## places</h2>
-                <span>
-                  {placeStats.countries} countries · {placeStats.cities} cities · {placeStats.photos} photos
-                </span>
+                <span>{statLine}</span>
               </div>
               <Link href="/places" aria-label="Open the map">
                 <WorldMap places={places} selectedId="los-angeles" />
               </Link>
               <div className="grid grid-cols-4 gap-1.5 pt-2.5">
-                {thumbs.map((p) => (
-                  <Link key={p.id} href={`/places?p=${p.id}`} className="group relative overflow-hidden rounded">
+                {thumbs.map(({ place: p, photo }) => (
+                  <Link key={photo.src} href={`/places?p=${p.id}`} className="group relative overflow-hidden rounded">
                     <img
-                      src={p.photos[0].src}
-                      alt={p.photos[0].alt}
+                      src={photo.src}
+                      alt={photo.alt}
                       className="h-[70px] w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-black/55 px-1.5 py-0.5 font-mono text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
@@ -173,13 +173,14 @@ export default function Home() {
                 ))}
               </div>
               <p className="pt-2 font-mono text-[11px] text-dim">
-                latest: {latest.city}, {formatWhen(latest.when)} ·{' '}
+                {latest ? `latest: ${latest.city}, ${formatWhen(latest.when)} · ` : 'more trips coming · '}
                 <Link href="/places" className="underline underline-offset-2 hover:text-ink">
                   open places.geojson →
                 </Link>
               </p>
             </section>
 
+            {top.short.length > 0 && (
             <section className="rise" style={{ '--i': 3 } as React.CSSProperties}>
               <div className="flex justify-between pb-2.5 font-mono text-xs text-dim">
                 <h2>## on repeat</h2>
@@ -200,6 +201,7 @@ export default function Home() {
                 </Link>
               ))}
             </section>
+            )}
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
-// SAMPLE DATA: used until Spotify credentials are configured (see
-// src/app/api/spotify/route.ts). Titles and artists here are invented.
+// SAMPLE DATA: invented titles and artists, shown only when
+// NEXT_PUBLIC_SHOW_SAMPLE=1. Live data comes from src/app/api/spotify/route.ts.
 export type Range = 'short' | 'medium' | 'long';
 
 export interface Track {
@@ -29,7 +29,7 @@ export interface NowPlaying {
 }
 
 export interface MusicData {
-  source: 'sample' | 'spotify';
+  source: 'none' | 'sample' | 'spotify';
   nowPlaying: NowPlaying | null;
   top: Record<Range, Track[]>;
   artists: Artist[];
@@ -75,6 +75,17 @@ export const sampleMusic: MusicData = {
     { name: 'Westwood Tapes', genre: 'bedroom pop' },
   ],
 };
+
+/** What visitors see until Spotify is connected: nothing invented. */
+export const emptyMusic: MusicData = {
+  source: 'none',
+  nowPlaying: null,
+  top: { short: [], medium: [], long: [] },
+  artists: [],
+};
+
+export const fallbackMusic: MusicData =
+  process.env.NEXT_PUBLIC_SHOW_SAMPLE === '1' ? sampleMusic : emptyMusic;
 
 export const rangeLabels: Record<Range, { flag: string; label: string }> = {
   short: { flag: '4w', label: 'last 4 weeks' },

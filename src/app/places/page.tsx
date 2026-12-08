@@ -135,7 +135,7 @@ function Places() {
           <span className="kbd">j</span> <span className="kbd">k</span> step through places ·{' '}
           <span className="kbd">space</span> opens the photo
           <br />
-          {placeStats.cities} features · {placeStats.countries} countries · {placeStats.photos} photos
+          {placeStats.cities} features · {placeStats.photos} pictures (illustrations until the real photos are in)
         </p>
       </section>
 
@@ -149,7 +149,7 @@ function Places() {
           )}
         </div>
 
-        <div key={p.id} className="rise grid grid-cols-[1.9fr_1fr] gap-2">
+        <div key={p.id} className={`rise grid gap-2 ${p.photos.length > 1 ? 'grid-cols-[1.9fr_1fr]' : ''}`}>
           <button type="button" onClick={() => setPhoto(0)} className="group relative overflow-hidden rounded-md">
             <img
               src={p.photos[0].src}
@@ -157,9 +157,10 @@ function Places() {
               className="h-[220px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] sm:h-[268px]"
             />
             <span className="absolute bottom-2.5 left-2.5 rounded bg-black/75 px-2 py-1 font-mono text-[11px] text-white">
-              1 / {p.photoCount}
+              1 / {p.photoCount} · illustration
             </span>
           </button>
+          {p.photos.length > 1 && (
           <div className="grid grid-rows-2 gap-2">
             {[1, 2].map((slot) => {
               const ph = p.photos[slot] ?? p.photos[slot % p.photos.length];
@@ -181,6 +182,7 @@ function Places() {
               );
             })}
           </div>
+          )}
         </div>
 
         <div key={`${p.id}-text`} className="rise">

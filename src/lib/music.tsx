@@ -1,13 +1,13 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState } from 'react';
-import { sampleMusic, type MusicData } from '@/data/music';
+import { fallbackMusic, type MusicData } from '@/data/music';
 
-const MusicContext = createContext<MusicData>(sampleMusic);
+const MusicContext = createContext<MusicData>(fallbackMusic);
 
-/** Serves sample data instantly, then swaps in Spotify data when the API has it. */
+/** Starts from the fallback, then swaps in Spotify data when the API has it. */
 export function MusicProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<MusicData>(sampleMusic);
+  const [data, setData] = useState<MusicData>(fallbackMusic);
 
   useEffect(() => {
     let cancelled = false;
