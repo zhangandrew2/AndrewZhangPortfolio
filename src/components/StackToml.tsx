@@ -7,7 +7,7 @@ type Row = [string, string[] | string];
 const sections: [string, Row[]][] = [
   ...skills.map(
     (s): [string, Row[]] => [
-      s.category.toLowerCase().replace(/ systems?/, '').replace(/\s+/g, '_'),
+      s.category.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
       [['uses', s.technologies]],
     ],
   ),

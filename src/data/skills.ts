@@ -1,42 +1,10 @@
 import type { Skill } from '@/types/content';
 
 export const skills: Skill[] = [
-  {
-    category: 'Frontend',
-    technologies: [
-      'HTML/CSS',
-      'JavaScript',
-      'React.js',
-      'Next.js',
-      'Tailwind CSS',
-      'TypeScript',
-    ],
-  },
-  {
-    category: 'Backend',
-    technologies: ['Node.js', 'Express.js', 'Django', 'FastAPI', 'REST APIs'],
-  },
-  {
-    category: 'Languages',
-    technologies: [
-      'C++',
-      'C',
-      'Python',
-      'Java',
-      'Swift',
-      'JavaScript',
-      'TypeScript',
-    ],
-  },
-  {
-    category: 'Database Systems',
-    technologies: [
-      'MongoDB',
-      'SQL',
-      'PostgreSQL',
-      'Firebase',
-      'Redis',
-      'MySQL',
-    ],
-  },
+  { category: 'Languages', technologies: ['Python', 'TypeScript', 'SQL', 'C++', 'Java', 'Swift'] },
+  { category: 'Frontend', technologies: ['React', 'Next.js', 'Tailwind CSS'] },
+  { category: 'Backend', technologies: ['FastAPI', 'Node.js', 'PostgreSQL', 'Redis', 'Alembic'] },
+  { category: 'Cloud', technologies: ['AWS ECS', 'EC2', 'SQS', 'RDS', 'Terraform', 'GitHub Actions'] },
+  { category: 'AI', technologies: ['LLM and vision extraction', 'RAG', 'vector search', 'coding agents'] },
+  { category: 'Integrations', technologies: ['QuickBooks Online', 'EDI', 'factoring', 'ELD data'] },
 ];

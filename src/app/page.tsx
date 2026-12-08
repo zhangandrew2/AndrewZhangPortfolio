@@ -7,11 +7,13 @@ import WorldMap from '@/components/WorldMap';
 import { useMusic } from '@/lib/music';
 import { experiences } from '@/data/experience';
 import { contactInfo, socialLinks, resumePath } from '@/data/contact';
+import { stats } from '@/data/bio';
+import { commits } from '@/data/work';
 import { places, placeStats, formatWhen } from '@/data/places';
 
 const email = contactInfo.find((c) => c.label === 'Email')!;
 const links = socialLinks.filter((s) => s.label !== 'Facebook');
-const tools = ['Python', 'TypeScript', 'FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'AWS'];
+const tools = ['Python', 'TypeScript', 'Next.js', 'PostgreSQL', 'AWS', 'Terraform', 'LLMs'];
 const latest = [...places].filter((p) => !p.home && !p.why).sort((a, b) => b.when.localeCompare(a.when))[0];
 const trips = places.filter((p) => !p.home && !p.why);
 const thumbs = (trips.length >= 3 ? [...trips].reverse() : places)
@@ -28,9 +30,11 @@ const years = (period: string) =>
 
 const source = `# Andrew Zhang
 
-Founding engineer at **Hemut (YC X25)**, building the software that
-carriers with 200+ trucks run on. UCLA '25, B.S. Mathematics of
-Computation. Based in Los Angeles.
+Founding engineer at **Hemut (YC X25)**. I build the operating system
+trucking companies run on, and I sell it yard by yard. UCLA '25,
+B.S. Mathematics of Computation. Based in California.
+
+${stats.map((x) => `- ${x.number} ${x.label}`).join('\n')}
 
 ## work
 ${experiences.map((e) => `- ${years(e.period).padEnd(10)} ${e.company} — ${e.position}`).join('\n')}
@@ -78,9 +82,9 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1080px] gap-12 px-6 pb-14 pt-6 font-sans sm:px-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-14">
           <div className="flex flex-col gap-7">
             <h1 className="rise text-[22px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[25px]">
-              Andrew Zhang. Founding engineer at Hemut (YC X25), building the software that carriers with 200+ trucks
-              run on.{' '}
-              <span className="text-dim">UCLA ’25, B.S. Mathematics of Computation. Based in Los Angeles.</span>
+              Andrew Zhang. Founding engineer at Hemut (YC X25). I build the operating system trucking companies run
+              on, and I sell it yard by yard.{' '}
+              <span className="text-dim">UCLA ’25, B.S. Mathematics of Computation. Based in California.</span>
             </h1>
 
             {nowPlaying && (
@@ -98,6 +102,15 @@ export default function Home() {
               </Link>
             )}
 
+            <dl className="rise grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4" style={{ '--i': 1 } as React.CSSProperties}>
+              {stats.map((x) => (
+                <div key={x.label} title={x.desc}>
+                  <dd className="text-[22px] font-semibold tracking-[-0.02em]">{x.number}</dd>
+                  <dt className="font-mono text-[11px] text-dim">{x.label}</dt>
+                </div>
+              ))}
+            </dl>
+
             <section className="rise" style={{ '--i': 2 } as React.CSSProperties}>
               <div className="flex justify-between pb-2.5 font-mono text-xs text-dim">
                 <h2>## work</h2>
@@ -108,7 +121,7 @@ export default function Home() {
               {experiences.map((e, i) => (
                 <Link
                   key={e.company}
-                  href={`/work?c=${i}`}
+                  href={`/work?c=${commits.findIndex((c) => c.org === e.company)}`}
                   className="group flex items-baseline gap-4 border-t border-hair py-3 text-sm transition-[padding] duration-200 last:border-b hover:pl-1.5"
                 >
                   <span className="w-[84px] shrink-0 font-mono text-xs text-dim">{years(e.period)}</span>

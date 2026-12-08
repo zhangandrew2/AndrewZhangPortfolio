@@ -5,7 +5,7 @@ import Shell from '@/components/Shell';
 export const metadata: Metadata = {
   title: 'Andrew Zhang — ~/andrew-zhang',
   description:
-    'Founding Engineer at Hemut (YC X25). Work, the places I have been, and what I have on repeat.',
+    'Founding Engineer at Hemut (YC X25). I build the operating system trucking companies run on, and sell it yard by yard.',
   authors: [{ name: 'Andrew Zhang' }],
   openGraph: {
     title: 'Andrew Zhang',
