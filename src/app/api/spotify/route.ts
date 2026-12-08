@@ -63,7 +63,7 @@ export async function GET() {
     const [current, recent, artists, ...tops] = await Promise.all([
       api('/me/player/currently-playing', 0),
       api('/me/player/recently-played?limit=1', 60),
-      api('/me/top/artists?time_range=short_term&limit=3', 3600),
+      api('/me/top/artists?time_range=short_term&limit=5', 3600),
       ...ranges.map(([, r]) => api(`/me/top/tracks?time_range=${r}&limit=8`, 3600)),
     ]);
 

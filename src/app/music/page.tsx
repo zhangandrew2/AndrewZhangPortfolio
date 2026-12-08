@@ -13,7 +13,7 @@ const ranges: Range[] = ['short', 'medium', 'long'];
 const BAR = 12;
 
 export default function MusicPage() {
-  const { top, nowPlaying, artists, source } = useMusic();
+  const { top, nowPlaying, artists, source, minutesThisYear } = useMusic();
   const [range, setRange] = useState<Range>('short');
   const [index, setIndex] = useState(0);
   const seconds = useProgress(nowPlaying);
@@ -151,12 +151,12 @@ export default function MusicPage() {
           {source === 'spotify'
             ? 'live from Spotify'
             : source === 'snapshot'
-              ? 'most played over the four weeks to 8 Dec 2026, from Spotify'
+              ? 'from Spotify, as of 8 Dec 2026'
               : 'sample data'}
         </p>
       </section>
 
-      {(np || artists.length > 0 || heardIn.length > 0) && (
+      {(np || artists.length > 0 || heardIn.length > 0 || minutesThisYear) && (
       <aside className="flex shrink-0 flex-col gap-5 border-t border-line bg-panel px-6 py-6 lg:w-[350px] lg:border-l lg:border-t-0">
         {np && (
           <>
@@ -202,13 +202,32 @@ export default function MusicPage() {
           </>
         )}
 
+        {minutesThisYear && (
+          <div>
+            <h2 className="pb-1.5 text-[11px] font-normal tracking-widest text-dim">THIS YEAR</h2>
+            <div className="font-sans text-[34px] font-semibold leading-none tracking-[-0.03em]">
+              {minutesThisYear.toLocaleString('en-US')}
+            </div>
+            <div className="pt-1.5 text-xs text-dim">
+              minutes listened · about {Math.round(minutesThisYear / 60 / 24)} days of music
+            </div>
+          </div>
+        )}
+
         {artists.length > 0 && (
           <div>
-            <h2 className="pb-1.5 text-[11px] font-normal tracking-widest text-dim">TOP ARTISTS</h2>
+            <h2 className="pb-1.5 text-[11px] font-normal tracking-widest text-dim">TOP ARTISTS · 4 WEEKS</h2>
             <ol className="text-[12.5px] leading-[1.9]">
               {artists.map((a, i) => (
                 <li key={a.name}>
-                  <span className={i === 0 ? 'font-bold text-accent' : 'text-dim'}>{i + 1}</span> {a.name}
+                  <span className={i === 0 ? 'font-bold text-accent' : 'text-dim'}>{i + 1}</span>{' '}
+                  {a.url ? (
+                    <a href={a.url} target="_blank" rel="noreferrer" className="hover:underline">
+                      {a.name}
+                    </a>
+                  ) : (
+                    a.name
+                  )}
                   {a.genre && <span className="text-dim"> · {a.genre}</span>}
                 </li>
               ))}

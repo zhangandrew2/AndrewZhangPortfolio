@@ -33,6 +33,8 @@ export interface MusicData {
   nowPlaying: NowPlaying | null;
   top: Record<Range, Track[]>;
   artists: Artist[];
+  /** Minutes of music listened to this calendar year, when known. */
+  minutesThisYear?: number;
 }
 
 const t = (
@@ -76,41 +78,71 @@ export const sampleMusic: MusicData = {
   ],
 };
 
-const r = (id: string, title: string, artist: string, album: string, duration: number): Track => ({
+const r = (id: string, title: string, artist: string, album: string, duration: number, plays: number): Track => ({
   id,
   title,
   artist,
   album,
   cover: '/cover-none.svg',
   duration,
+  plays,
   url: `https://open.spotify.com/track/${id}`,
 });
 
 /**
- * Most-played tracks over the four weeks to 8 Dec 2026, copied once from
- * Spotify. Shown until the live API route has credentials, which then keeps
- * this current and adds cover art, now playing and the longer ranges.
+ * Real listening data, copied once from Spotify on 8 Dec 2026. Shown until the
+ * live API route has credentials, which then keeps it current and adds cover
+ * art and now playing.
  */
 export const snapshotMusic: MusicData = {
   source: 'snapshot',
   nowPlaying: null,
+  minutesThisYear: 30966,
   top: {
     short: [
-      r('7scFxt9VhL4FJwuPSfRlfN', "Choosin' Texas", 'Ella Langley', 'Dandelion', 232),
-      r('13HD3tYTiz8oSRxWzXEq7g', 'Be Her', 'Ella Langley', 'Dandelion', 217),
-      r('5Hijdt7rmbj9fUJdXEs6Nz', '(It Goes Like) Nanana', 'Peggy Gou', '(It Goes Like) Nanana', 368),
-      r('0IEXxwsZk1qf39V1xR4bWE', 'Without U - Radio Edit', 'Silva Bumpa, Megan Wroe', 'Without U', 169),
-      r('1KtD0xaLAikgIt5tPbteZQ', 'Thinking About You (feat. Ayah Marar)', 'Calvin Harris, Ayah Marar', '18 Months', 248),
-      r('77kMHM0D2MgGTjoL2308Lm', 'Innerbloom', 'RÜFÜS DU SOL', 'Bloom', 578),
-      r('5fEg39wxUxNG9Ig5cFpWlc', 'It Gets Better - Forever Mix', 'KETTAMA', 'Archangel', 253),
-      r('53mNFIZypKLnQlQyw3DKAo', 'Too Late', 'Shankz', 'Too Late', 240),
-      r('2vlDrKpOC0eSTqTDRcbYyw', 'This Is What You Came For', 'Calvin Harris, Rihanna', '96 Months', 222),
-      r('78nx0HDJIFD5xDq2L5420Z', 'Blessings', 'Calvin Harris, Clementine Douglas', 'Blessings', 220),
+      r("7scFxt9VhL4FJwuPSfRlfN", "Choosin' Texas", "Ella Langley", "Dandelion", 232, 9),
+      r("13HD3tYTiz8oSRxWzXEq7g", "Be Her", "Ella Langley", "Dandelion", 217, 7),
+      r("3iy2QuCtCzpWnR6tia39AB", "hate that i made you love me", "Ariana Grande", "petal", 198, 7),
+      r("21B4gaTWnTkuSh77iWEXdS", "Juno", "Sabrina Carpenter", "Short n' Sweet", 223, 6),
+      r("31MNHKE86sEXzIglbGQ6mu", "Got Me Started", "Troye Sivan", "Something To Give Each Other", 198, 6),
+      r("5TbTOkgK8UAjtjIuIVPAjE", "DON'T BELIEVE IT", "John Summit", "CTRL ESCAPE", 188, 6),
+      r("0IEXxwsZk1qf39V1xR4bWE", "Without U", "Silva Bumpa", "Without U", 169, 4),
+      r("2sFepQNyl1WjpROruP8bJ0", "Housewife", "Tate McRae", "Housewife", 209, 4),
+      r("0LqbLHWFiy0qTfpk1Q1Ggc", "Gameboy", "KATSEYE", "BEAUTIFUL CHAOS", 186, 3),
+      r("0PVC2O65Ux1aQ2PyIgeDAP", "I LIKE IT", "BABYMONSTER", "CHOOM", 207, 3),
     ],
-    medium: [],
-    long: [],
+    medium: [
+      r("3DSN6tmXnHlMAPNYLbKwTl", "I LIKE YOU", "Angrybaby", "I LIKE YOU", 133, 35),
+      r("27UQUnxpR2e8zrrMUVcbc9", "iffy iffy", "LE SSERAFIM", "'PUREFLOW', Pt. 1", 129, 35),
+      r("6vjt2smGK75oc9r2OGFfgp", "LEMONADE", "aespa", "LEMONADE - The 2nd Album", 187, 34),
+      r("3B4cjvGlPvyBLNG3AzEgkZ", "E85", "Don Toliver", "OCTANE", 153, 33),
+      r("3fEX9NgOeklq816Fw00uoo", "HYPNOTIZE", "XG", "THE CORE - 核", 171, 32),
+      r("2c7z5oRcPBbqRaBY2mLWcf", "NEW DROP", "Don Toliver", "HARDSTONE PSYCHO", 217, 31),
+      r("68UrZQUuO3O6eUiD226xHg", "The Chase", "Hearts2Hearts", "The Chase", 179, 29),
+      r("2vlDrKpOC0eSTqTDRcbYyw", "This Is What You Came For", "Calvin Harris", "96 Months", 222, 28),
+      r("0jnelJPBaLQcN5IearNmdi", "Apple Pie", "Hearts2Hearts", "FOCUS - The 1st Mini Album", 186, 28),
+      r("3rBuvPQL8wiW5fBXKflqyN", "KISS N TELL", "aespa", "KISS N TELL", 166, 27),
+    ],
+    long: [
+      r("3r8RuvgbX9s7ammBn07D3W", "Ditto", "NewJeans", "Ditto", 186, 342),
+      r("3DarAbFujv6eYNliUTyqtz", "Kiss Me More", "Doja Cat", "Planet Her", 209, 188),
+      r("0a4MMyCrzT0En247IhqZbD", "Hype Boy", "NewJeans", "NewJeans 1st EP 'New Jeans'", 179, 177),
+      r("5QDLhrAOJJdNAmCTJ8xMyW", "Dynamite", "BTS", "BE", 199, 159),
+      r("65FftemJ1DbbZ45DUfHJXE", "OMG", "NewJeans", "NewJeans 'OMG'", 212, 158),
+      r("6SG8lh7fWQ2bahP5WBYePn", "We don't talk together (Prod. by SUGA)", "Heize", "We don't talk together", 199, 155),
+      r("6wBpO4Xc4YgShnENGSFA1M", "Sour Grapes", "LE SSERAFIM", "FEARLESS", 197, 144),
+      r("0Oc6195jiyXl4xqtRQn1RB", "You Are A Pirate", "Chris Allen Hess", "You Are A Pirate", 116, 144),
+      r("0bMoNdAnxNR0OuQbGDovrr", "ANTIFRAGILE", "LE SSERAFIM", "UNFORGIVEN", 184, 144),
+      r("1LkxTuEZPsNAOhNLaZ2NOw", "EASY", "LE SSERAFIM", "CRAZY", 165, 143),
+    ],
   },
-  artists: [],
+  artists: [
+    { name: "John Summit", genre: "house", url: "https://open.spotify.com/artist/7kNqXtgeIwFtelmRjWv205" },
+    { name: "Calvin Harris", genre: "EDM", url: "https://open.spotify.com/artist/7CajNmpbOovFoOoasH2HaY" },
+    { name: "Ella Langley", genre: "country", url: "https://open.spotify.com/artist/6BRxQ8cD3eqnrVj6WKDok8" },
+    { name: "Ariana Grande", genre: "pop", url: "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR" },
+    { name: "Sabrina Carpenter", genre: "pop", url: "https://open.spotify.com/artist/74KM79TiuVKeVCqs8QtB0B" },
+  ],
 };
 
 export const fallbackMusic: MusicData =

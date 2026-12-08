@@ -28,8 +28,8 @@ Everything lives in `src/data`.
 - `places.ts`: Los Angeles and Rockford are real. Entries marked `sample: true`
   are placeholders and stay hidden. Add real trips without that flag. Pictures
   in `public/mock` are illustrations; point `photos[].src` at real images.
-- `music.ts`: `snapshotMusic` is a one-time copy of the real most-played tracks
-  (four weeks to 8 Dec 2026) and is what the site shows. Connecting Spotify
+- `music.ts`: `snapshotMusic` is a one-time copy of the real top tracks, top
+  artists and minutes listened (as of 8 Dec 2026) and is what the site shows. Connecting Spotify
   replaces it with live data, cover art and now playing. The invented sample
   tracks only appear in the preview mode below.
 
