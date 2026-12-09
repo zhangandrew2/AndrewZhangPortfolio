@@ -3,9 +3,11 @@ export interface Project {
   title: string;
   description: string;
   fullDescription?: string;
-  image: string;
+  image?: string;
   technologies: string[];
-  category: 'Frontend' | 'Backend' | 'Full-Stack';
+  category: 'Frontend' | 'Backend' | 'Full-Stack' | 'AI' | 'Tooling';
+  /** Shown next to the title for work that is not finished yet. */
+  status?: string;
   links: {
     github: string | null;
     live: string | null;

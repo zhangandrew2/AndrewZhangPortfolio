@@ -59,4 +59,4 @@ export const faqs: FAQ[] = [
   },
 ];
 
-export const resumePath: string = '/AndrewZhang2025Resume.pdf';
+export const resumePath: string = '/AndrewZhang_Resume.pdf';

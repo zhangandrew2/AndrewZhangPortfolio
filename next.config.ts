@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Old résumé links (shared before the file was renamed) keep working.
+  async redirects() {
+    return [
+      {
+        source: '/AndrewZhang2025Resume.pdf',
+        destination: '/AndrewZhang_Resume.pdf',
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -1,0 +1,145 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.3in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\pagestyle{empty}
+
+\titleformat{\section}{\vspace{-5pt}\raggedright\large\bfseries}{}{0em}{}[\titlerule\vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{#2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[1]{
+  \item
+    \begin{tabular*}{0.99\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \\
+    \end{tabular*}\vspace{-7pt}
+}
+% Run-in label that groups the bullets under one job.
+\newcommand{\resumeGroup}[1]{\item[]\vspace{1.5pt}\hspace{-0.15in}\small\textbf{\textit{#1}}\vspace{-2pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=0pt, topsep=2pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+  {\Huge\bfseries Andrew Zhang} \\ \vspace{3pt}
+  \small \href{mailto:zhangandrew2@gmail.com}{zhangandrew2@gmail.com} $|$
+  \href{https://linkedin.com/in/zhangandrew2}{linkedin.com/in/zhangandrew2} $|$
+  \href{https://github.com/zhangandrew2}{github.com/zhangandrew2} $|$
+  \href{https://zhangandrew2.com}{zhangandrew2.com}
+\end{center}
+\vspace{-8pt}
+
+{\small Founding engineer at a YC startup who builds the product, deploys it on-site with customers and sells it. Led \textbf{5 product areas}, made \textbf{100+ customer site visits} and helped grow engineering from \textbf{5 to $\sim$15}.}
+\vspace{-4pt}
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Founding Software Engineer}{Jul 2025 -- Present}
+    {Hemut [YC X25, \$1.8M Seed] -- AI-native TMS for trucking carriers and brokerages}{Rockford, IL \& Bay Area, CA}
+  \resumeItemListStart
+    \resumeGroup{Product engineering}
+    \resumeItem{Owned the \textbf{RFP bid-pricing platform} (Next.js, Python, PostgreSQL, AWS) processing up to \textbf{100K lanes/week}; cut bid prep from \textbf{hours to $\sim$1 minute} and designed its RAG bid-recommendation engine}
+    \resumeItem{Led the \textbf{accounting module} (invoicing, driver pay, QuickBooks sync) running \textbf{hundreds of invoices a week} and weekly pay for $\sim$80 drivers, with LLM/vision parsing of freight paperwork}
+    \resumeItem{Shipped \textbf{LLM features}: an email-reply agent gated on accuracy-and-cost evals (under \$0.003 per email) and natural-language analytics}
+    \resumeItem{Built a cross-org \textbf{carrier bidding network} in the core TMS, rolled out across 4 repos behind feature flags}
+    \resumeItem{Cut a key billing view from \textbf{11+ min timeouts to $\sim$1 s} with Postgres query-plan tuning}
+    \resumeGroup{Forward-deployed and sales}
+    \resumeItem{Made \textbf{100+ on-site customer visits} to carriers and brokerages to gather requirements, deploy features and train users}
+    \resumeItem{Led an \textbf{80-truck carrier's migration} off its legacy TMS: built WEX Capital factoring (shipped an SFTP fallback in under a week when the partner's API was blocked) and C.H. Robinson EDI integrations}
+    \resumeItem{Sold in the field: prospected and pitched carriers in person and \textbf{closed a customer myself}; built lead-qualification tooling on FMCSA and county parcel data}
+    \resumeGroup{Team and infrastructure}
+    \resumeItem{Helped grow engineering from \textbf{5 to $\sim$15}: built the hiring loop (\textbf{5 hires}) and managed 1 engineer and 3 interns}
+    \resumeItem{Built CI, nightly test suites and \textbf{AI agents} for bug fixing and PR triage for the $\sim$15-engineer team; validated a monorepo consolidation across \textbf{24K+ tests} with zero regressions}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Software Engineer Intern}{Mar 2025 -- Jun 2025}
+    {Tailorflow AI}{San Francisco, CA}
+  \resumeItemListStart
+    \resumeItem{Built \textbf{FastAPI} microservices for onboarding workflows with Redis state management, reducing API latency by \textbf{40\%}}
+    \resumeItem{Built an AI chatbot UI (shadcn/ui) with dynamic checklists and progress tracking, \textbf{doubling} user engagement}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Software Engineer Intern}{Jul 2023 -- Sep 2023}
+    {OpenQQuantify}{Remote}
+  \resumeItemListStart
+    \resumeItem{Optimized Python ETL pipelines (Pandas, SQLAlchemy) loading \textbf{10M+ records} into PostgreSQL, \textbf{50\% faster}}
+    \resumeItem{Sped up data retrieval by \textbf{30\%} through PostgreSQL query optimization and indexing}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading{\textbf{greenlight} $|$ \emph{Python, GitHub GraphQL API, Pydantic}}
+  \resumeItemListStart
+    \resumeItem{Finds \textbf{stuck pull requests} and explains why: a GitHub collector with rate-limit and partial-failure handling, and a rules engine that sorts stuck PRs into 7 causes, scored against \textbf{44 labelled cases}}
+    \resumeItem{Extending it with an LLM layer that reads CI failure logs and writes a twice-daily digest}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{patchtest} $|$ \emph{LLMs, retrieval, Python}}
+  \resumeItemListStart
+    \resumeItem{Designing an \textbf{ingredient-aware skincare agent} that reads K-beauty ingredient lists to flag routine conflicts and find cheaper equivalents: rules over a sourced ingredient knowledge base, benchmarked against plain LLMs}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{flashbeta} $|$ \emph{Python, computer vision}}
+  \resumeItemListStart
+    \resumeItem{Building a tool that suggests a \textbf{move sequence} for a boulder problem from the climber's height and reach: a reach-constrained sequence search over a board model, with hold detection from gym photos}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {University of California, Los Angeles}{Sep 2021 -- Jun 2025}
+    {B.S. in Mathematics of Computation}{Los Angeles, CA}
+\resumeSubHeadingListEnd
+\vspace{2pt}
+
+\section{Skills}
+\begin{itemize}[leftmargin=0.0in, label={}]
+  \small{\item{
+    \textbf{Languages}: Python, TypeScript, JavaScript, SQL, Go, Java, C++ \\
+    \textbf{Frameworks}: FastAPI, Next.js, React, Node.js, PyTest, Jest \\
+    \textbf{Infra \& Data}: AWS (ECS, EC2, SQS, RDS, S3, Lambda), PostgreSQL, Redis, Terraform, Docker, GitHub Actions, Sentry \\
+    \textbf{AI}: LLM \& vision document extraction, RAG / vector databases, evals, AI agents (Claude Code, Codex) \\
+    \textbf{Customer-facing}: forward-deployed delivery, on-site onboarding, field sales, technical hiring \\
+    \textbf{Certifications}: Confluent Data Streaming Engineer, Foundations and Architect (2026)
+  }}
+\end{itemize}
+
+\end{document}

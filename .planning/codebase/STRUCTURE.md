@@ -30,7 +30,7 @@ andrew_zhang_portfolio/
 │   ├── work-1.png             # Project 1 thumbnail
 │   ├── work-2.png             # Project 2 thumbnail
 │   ├── work-3.png             # Project 3 thumbnail
-│   ├── AndrewZhang2025Resume.pdf  # Downloadable resume
+│   ├── AndrewZhang_Resume.pdf  # Downloadable resume
 │   ├── logo.png               # Logo asset
 │   ├── file.svg               # File icon
 │   ├── globe.svg              # Globe icon
@@ -94,7 +94,7 @@ andrew_zhang_portfolio/
 - `public/user.png`: Andrew's profile photo used on home, about hero, contact CTA
 - `public/background.png`: Hero section gradient background
 - `public/work-1.png`, `work-2.png`, `work-3.png`: Project thumbnail images
-- `public/AndrewZhang2025Resume.pdf`: Resume download link used across site
+- `public/AndrewZhang_Resume.pdf`: Resume download link used across site
 
 ## Naming Conventions
 
@@ -102,7 +102,7 @@ andrew_zhang_portfolio/
 - Page components: `page.tsx` (Next.js convention)
 - Component files: PascalCase (e.g., `Header.tsx`, `AnimatedSection.tsx`)
 - Config files: lowercase with extensions (e.g., `tsconfig.json`, `next.config.ts`)
-- Assets: kebab-case or descriptive names (e.g., `work-1.png`, `AndrewZhang2025Resume.pdf`)
+- Assets: kebab-case or descriptive names (e.g., `work-1.png`, `AndrewZhang_Resume.pdf`)
 
 **Directories:**
 - Feature directories: lowercase (e.g., `about/`, `portfolio/`, `contact/`)

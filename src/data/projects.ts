@@ -2,6 +2,49 @@ import type { Project } from '@/types/content';
 
 export const projects: Project[] = [
   {
+    id: 4,
+    title: 'greenlight',
+    description:
+      'Finds stuck pull requests and explains why. A GitHub collector with rate-limit and partial-failure handling feeds a rules engine that sorts stuck PRs into 7 causes, scored against 44 labelled cases. Now adding an LLM layer that reads CI failure logs and writes a twice-daily digest.',
+    technologies: ['Python', 'GitHub GraphQL API', 'Pydantic'],
+    category: 'Tooling',
+    links: { github: null, live: null },
+    features: [
+      'GitHub collector with rate-limit and partial-failure handling',
+      'Rules engine that sorts stuck PRs into 7 causes',
+      'Scored against 44 labelled cases',
+    ],
+  },
+  {
+    id: 5,
+    title: 'patchtest',
+    status: 'in design',
+    description:
+      'An ingredient-aware skincare agent that reads K-beauty ingredient lists to flag routine conflicts and find cheaper equivalents: rules over a sourced ingredient knowledge base, benchmarked against plain LLMs.',
+    technologies: ['LLMs', 'Retrieval', 'Python'],
+    category: 'AI',
+    links: { github: null, live: null },
+    features: [
+      'Flags conflicts between products in a routine',
+      'Finds cheaper equivalents by ingredient list',
+      'Benchmarked against plain LLMs',
+    ],
+  },
+  {
+    id: 6,
+    title: 'flashbeta',
+    status: 'in progress',
+    description:
+      'Suggests a move sequence for a boulder problem from the climber’s height and reach: a reach-constrained sequence search over a board model, with hold detection from gym photos.',
+    technologies: ['Python', 'Computer vision'],
+    category: 'AI',
+    links: { github: 'https://github.com/zhangandrew2/flashbeta', live: null },
+    features: [
+      'Reach-constrained sequence search over a board model',
+      'Hold detection from gym photos',
+    ],
+  },
+  {
     id: 1,
     title: 'Contact Organizer Back-End API',
     description:

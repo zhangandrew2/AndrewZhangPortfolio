@@ -32,6 +32,7 @@ const years = (period: string) =>
   period
     .replace(/[A-Za-z]+ /g, '')
     .replace(' - Present', ' — now')
+    .replace(/^(\d{4}) - \1$/, '$1')
     .replace(/(\d{4})-(\d{4})/, (_, a, b) => `${a} — ${b.slice(2)}`);
 
 const source = `# Andrew Zhang
