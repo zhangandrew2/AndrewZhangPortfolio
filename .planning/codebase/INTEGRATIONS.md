@@ -29,7 +29,7 @@
 - Local filesystem only
   - Public assets: `/public/` directory
     - Images: background.png, user.png, work-1.png, work-2.png, work-3.png
-    - Resume: AndrewZhang2025Resume.pdf
+    - Resume: AndrewZhang_Resume.pdf
   - No cloud storage integration
 
 **Caching:**
@@ -87,7 +87,7 @@
 - Static project data in `/src/app/page.tsx` (featured projects section)
 - Static FAQ data in `/src/app/contact/page.tsx`
 - Static skills/experience data in `/src/app/about/page.tsx`
-- Resume file: Static PDF at `/public/AndrewZhang2025Resume.pdf`
+- Resume file: Static PDF at `/public/AndrewZhang_Resume.pdf`
 
 ## Static Assets
 

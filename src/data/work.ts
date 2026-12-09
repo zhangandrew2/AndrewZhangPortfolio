@@ -23,7 +23,7 @@ const extra: Record<string, Partial<Commit>> = {
     hash: 'a1f9c2e',
     subject: 'founding engineer @ Hemut',
     summary:
-      'An AI-native operating system for trucking companies and freight brokerages, backed by Y Combinator. I joined as one of 5 engineers; the team is now about 15. The title says engineering, and the job is whatever the company needs: engineering, customer onboarding, sales and operations.',
+      'An AI-native operating system for trucking companies and freight brokerages, backed by Y Combinator. I joined as one of 5 engineers; the team is now about 15. I have led five product areas here. The title says engineering, and the job is whatever the company needs: engineering, customer onboarding, sales and operations.',
     stats: [
       { value: '100K', label: 'lanes / week at peak' },
       { value: '5 → 15', label: 'engineers on the team' },
@@ -66,7 +66,7 @@ const extra: Record<string, Partial<Commit>> = {
 };
 
 const HEMUT = 'Hemut (YC X25)';
-const WHERE = 'Illinois → California';
+const WHERE = 'Rockford, IL → Bay Area, CA';
 
 /** The Hemut role, broken into the pieces of work that made it up. */
 const hemutProjects: Commit[] = [
@@ -110,6 +110,7 @@ const hemutProjects: Commit[] = [
       'Driver settlements on a rate-card model (per mile, flat, or percent of revenue), with detention and layover computed from in and out times.',
       'QuickBooks Online sync with every line item mapped to a GL account, and factoring exports that can be regenerated when a batch is rejected.',
       'Set the data rules for the accounting rebuild: money as integer cents, two-step payment posting, void instead of delete, and one-way sync so nothing is counted twice.',
+      'Cut a key billing view from 11+ minute timeouts to about a second with Postgres query-plan tuning.',
       'Ran a weekly sync across the three of us on accounting so it shipped as one module.',
     ],
     stats: [
@@ -184,7 +185,7 @@ const hemutProjects: Commit[] = [
       { value: '5 → 15', label: 'engineers on the team' },
       { value: '4', label: 'people organizing the team' },
     ],
-    tools: ['Linear', 'Coding agents', 'Slack automation'],
+    tools: ['Linear', 'AI agents (Claude Code, Codex)', 'Slack automation'],
     aside: '5 hires',
   },
   {
@@ -199,6 +200,7 @@ const hemutProjects: Commit[] = [
     lines: [
       '100+ in-person cold visits to carrier yards and 500+ cold calls, on routes of 12 to 13 stops a day.',
       'Booked demos, started free trials and converted several to paying customers. Sourced and closed one customer myself, end to end.',
+      'Built lead-qualification tooling on FMCSA and county parcel data to decide which yards to visit.',
       'What owners ask for on those visits goes straight back into what we build next.',
     ],
     stats: [
@@ -206,7 +208,7 @@ const hemutProjects: Commit[] = [
       { value: '500+', label: 'cold calls' },
       { value: '1', label: 'customer closed solo' },
     ],
-    tools: [],
+    tools: ['FMCSA data', 'County parcel data'],
     aside: '100+ visits, 500+ calls',
   },
 ];

@@ -14,7 +14,10 @@ export default function StackPage() {
           {projects.map((p, i) => (
             <li key={p.id} className="rise border-t border-line py-4 last:border-b" style={{ '--i': i } as React.CSSProperties}>
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-sans text-[15px] font-semibold">{p.title}</h3>
+                <h3 className="font-sans text-[15px] font-semibold">
+                  {p.title}
+                  {p.status && <span className="pl-2 font-mono text-[11px] font-normal text-dim">{p.status}</span>}
+                </h3>
                 {p.links.github && (
                   <a
                     href={p.links.github}

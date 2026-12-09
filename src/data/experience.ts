@@ -3,21 +3,23 @@ import type { Experience } from '@/types/content';
 export const experiences: Experience[] = [
   {
     company: 'Hemut (YC X25)',
-    position: 'Founding Engineer',
+    position: 'Founding Software Engineer',
     period: 'July 2025 - Present',
-    location: 'Illinois → California',
+    location: 'Rockford, IL → Bay Area, CA',
     description: [
-      'Owned the RFP bid-pricing product end to end: up to 100K freight lanes a week at peak, with carriers’ bid prep cut from hours (sometimes a full day) to about a minute.',
-      'Led the accounting module (invoicing, driver settlements, rate cards, factoring, QuickBooks sync), now running about 50 invoices a day and weekly pay for about 80 drivers at an 80-truck carrier.',
-      'Hired 5 engineers, supervised a junior engineer and 3 interns, and now sit in the four-person group that organizes the engineering team’s work.',
-      'Run field sales alongside engineering: 100+ in-person carrier visits and 500+ cold calls, including one customer sourced and closed solo.',
+      'Owned the RFP bid-pricing platform end to end (Next.js, Python, PostgreSQL, AWS): up to 100K freight lanes a week at peak, with bid prep cut from hours to about a minute, plus its RAG bid-recommendation engine.',
+      'Led the accounting module (invoicing, driver pay, QuickBooks sync), running hundreds of invoices a week and weekly pay for about 80 drivers, with LLM and vision parsing of freight paperwork.',
+      'Shipped LLM features: an email-reply agent gated on accuracy-and-cost evals (under $0.003 per email) and natural-language analytics.',
+      'Forward-deployed with customers: 100+ on-site visits to carriers and brokerages to gather requirements, deploy features and train users, and led an 80-truck carrier’s migration off its legacy TMS.',
+      'Helped grow engineering from 5 to about 15: built the hiring loop (5 hires) and managed 1 engineer and 3 interns.',
+      'Sold in the field alongside engineering: prospected and pitched carriers in person, and closed a customer myself.',
     ],
   },
   {
     company: 'Tailorflow AI',
     position: 'Software Engineer Intern',
-    period: '2024',
-    location: 'Remote',
+    period: 'Mar 2025 - Jun 2025',
+    location: 'San Francisco, CA',
     description: [
       'Built FastAPI microservices for onboarding workflows; leveraged Redis for state management, reduced API latency by 40%',
       'Developed AI chatbot interface with shadcn/ui (dynamic checklists and progress tracking), boosted user engagement by 2x and reduced UI-related bug reports by 40%.',
@@ -26,7 +28,7 @@ export const experiences: Experience[] = [
   {
     company: 'OpenQQuantify',
     position: 'Software Engineer Intern',
-    period: '2023',
+    period: 'Jul 2023 - Sep 2023',
     location: 'Remote',
     description: [
       'Optimized Python ETL pipelines (Pandas, SQLAlchemy) to ingest 10M+ records from APIs, normalize datasets, and load into PostgreSQL, achieving 50% faster processing compared to legacy scripts',
